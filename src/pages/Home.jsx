@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
 import { GOOGLE_REVIEWS_DATA } from '../data/googleReviews';
+import { FILM_STRIP_PHOTOS } from '../data/filmStripData';
 import {
   ArrowRight,
   MessageCircle,
@@ -649,16 +650,85 @@ export default function Home() {
           Vibrant Yellow Canvas, Authentic Narrative, Mudra Hand & Maitri Promise
           ========================================================================= */}
       <section className="brand-story-fluid-section" aria-label="Brand Story">
-        {/* Curved Film Strip Top Banner */}
-        <div className="brand-film-strip-banner">
-          <img
-            src="/assets/curved-film-strip-banner.webp"
-            alt="Dynamic film strip celebrating food and community moments"
-            className="film-banner-image"
-            loading="lazy"
-            width="1440"
-            height="320"
-          />
+        {/* Dynamic Curved Film Strip Ribbon Banner */}
+        <div className="brand-film-strip-banner" role="region" aria-label="Dynamic photo film strip of food and moments">
+          {/* Top Curved Divider (Cream to Red Film) */}
+          <div className="filmstrip-curve-divider top" aria-hidden="true">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="film-curve-svg">
+              <path d="M0,0 L1440,0 L1440,24 C1150,38 950,14 720,16 C480,18 250,8 0,28 Z" fill="#f7eedc" />
+            </svg>
+          </div>
+
+          {/* Scrolling Marquee Container */}
+          <div className="filmstrip-marquee-wrapper">
+            <div className="filmstrip-marquee-track">
+              {/* Render items twice to ensure a mathematically seamless, continuous loop */}
+              {[...FILM_STRIP_PHOTOS, ...FILM_STRIP_PHOTOS].map((item, idx) => (
+                <div
+                  className="dynamic-film-cell"
+                  key={`${item.id}-${idx}`}
+                  tabIndex={0}
+                  aria-label={`${item.title} - ${item.category}`}
+                >
+                  {/* Top Sprocket Perforations Bar */}
+                  <div className="film-sprocket-row top" aria-hidden="true">
+                    <div className="sprocket-holes-cluster">
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                    </div>
+                    <div className="film-meta-code">
+                      <span className="film-brand">MK • 35MM</span>
+                      <span className="film-frame-number">#{String((idx % FILM_STRIP_PHOTOS.length) + 1).padStart(2, '0')}</span>
+                    </div>
+                  </div>
+
+                  {/* Photo Aperture Window */}
+                  <div className="film-photo-frame">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="film-photo-image"
+                      loading="lazy"
+                      width="340"
+                      height="220"
+                    />
+                    <div className="film-photo-caption">
+                      <span className="film-tag-pill">{item.tag}</span>
+                      <span className="film-dish-title">{item.title}</span>
+                      <span className="film-dish-category">{item.category}</span>
+                    </div>
+                  </div>
+
+                  {/* Bottom Sprocket Perforations Bar */}
+                  <div className="film-sprocket-row bottom" aria-hidden="true">
+                    <div className="sprocket-holes-cluster">
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
+                    </div>
+                    <div className="film-meta-code">
+                      <span className="film-type">SAFETY FILM</span>
+                      <span className="film-specs">ISO 400 • 24 FPS</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Curved Divider (Red Film to Brand Yellow) */}
+          <div className="filmstrip-curve-divider bottom" aria-hidden="true">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="film-curve-svg">
+              <path d="M0,60 L1440,60 L1440,32 C1150,46 950,22 720,24 C480,26 250,16 0,36 Z" fill="var(--color-logo-yellow)" />
+            </svg>
+          </div>
         </div>
 
         <div className="container-custom story-fluid-content">

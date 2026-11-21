@@ -40,3 +40,15 @@ model_capabilities.yaml
 
 
 .vercel
+.gemini/
+.agent/
+.agents/
+.gsd/
+GSD-STYLE.md
+PROJECT_RULES.md
+VERSION
+adapters/
+menu_raw_extracted.json
+model_capabilities.yaml
+
+
