@@ -410,13 +410,6 @@ export default function Gallery() {
                     height="450"
                   />
 
-                  {/* Subtle Cinematic Scene Badge */}
-                  <div className="frame-scene-tag">
-                    <span className="scene-num">SCENE {photo.scene}</span>
-                    <span className="scene-sep">•</span>
-                    <span className="scene-category">{photo.categoryLabel}</span>
-                  </div>
-
                   {/* Minimalist Hover Overlay */}
                   <div className="frame-hover-overlay">
                     <div className="hover-maximize-glyph">

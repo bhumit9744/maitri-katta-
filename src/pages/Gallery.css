@@ -205,40 +205,6 @@
   transform: scale(1.035);
 }
 
-/* Subtle Cinematic Scene Badge (Top Left) */
-.frame-scene-tag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: rgba(36, 25, 21, 0.85);
-  backdrop-filter: blur(4px);
-  color: #ffffff;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.scene-num {
-  color: var(--color-logo-yellow);
-}
-
-.scene-sep {
-  opacity: 0.45;
-}
-
-.scene-category {
-  color: rgba(255, 255, 255, 0.85);
-}
-
 /* Hover Overlay (Bottom Slide Up) */
 .frame-hover-overlay {
   position: absolute;
