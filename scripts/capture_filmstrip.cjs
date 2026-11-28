@@ -13,24 +13,23 @@ const ARTIFACTS_DIR = 'C:\\Users\\gupta\\.gemini\\antigravity\\brain\\f1a3423e-d
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
 
-  console.log('Navigating to http://localhost:5174/ ...');
-  await page.goto('http://localhost:5174/', { waitUntil: 'networkidle0' });
+  console.log('Navigating to http://localhost:5175/ ...');
+  await page.goto('http://localhost:5175/', { waitUntil: 'networkidle0' });
 
-  // Scroll down to the brand story section
+  // Scroll down to the brand film strip banner
   const banner = await page.$('.brand-film-strip-banner');
   if (banner) {
     await banner.scrollIntoView();
-    // Wait a brief moment for layout/animations
     await new Promise(r => setTimeout(r, 1200));
 
-    console.log('Capturing banner element screenshot...');
+    console.log('Capturing pure photo filmstrip desktop screenshot...');
     await banner.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'dynamic_filmstrip_desktop.png')
+      path: path.join(ARTIFACTS_DIR, 'photo_slideshow_desktop.png')
     });
 
-    console.log('Capturing full context screenshot...');
+    console.log('Capturing context screenshot...');
     await page.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'dynamic_filmstrip_context.png')
+      path: path.join(ARTIFACTS_DIR, 'photo_slideshow_context.png')
     });
   } else {
     console.error('Banner element not found!');
@@ -38,13 +37,13 @@ const ARTIFACTS_DIR = 'C:\\Users\\gupta\\.gemini\\antigravity\\brain\\f1a3423e-d
 
   // Mobile viewport
   await page.setViewport({ width: 390, height: 844, isMobile: true });
-  await page.goto('http://localhost:5174/', { waitUntil: 'networkidle0' });
+  await page.goto('http://localhost:5175/', { waitUntil: 'networkidle0' });
   const mobileBanner = await page.$('.brand-film-strip-banner');
   if (mobileBanner) {
     await mobileBanner.scrollIntoView();
     await new Promise(r => setTimeout(r, 1200));
     await mobileBanner.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'dynamic_filmstrip_mobile.png')
+      path: path.join(ARTIFACTS_DIR, 'photo_slideshow_mobile.png')
     });
   }
 

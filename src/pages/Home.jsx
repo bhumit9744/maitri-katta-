@@ -679,28 +679,22 @@ export default function Home() {
                       <span className="sprocket-hole" />
                       <span className="sprocket-hole" />
                       <span className="sprocket-hole" />
-                    </div>
-                    <div className="film-meta-code">
-                      <span className="film-brand">MK • 35MM</span>
-                      <span className="film-frame-number">#{String((idx % FILM_STRIP_PHOTOS.length) + 1).padStart(2, '0')}</span>
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
                     </div>
                   </div>
 
-                  {/* Photo Aperture Window */}
+                  {/* Pure Photo Aperture Window — Photo Slideshow Only */}
                   <div className="film-photo-frame">
                     <img
                       src={item.image}
                       alt={item.title}
+                      title={item.title}
                       className="film-photo-image"
                       loading="lazy"
-                      width="340"
-                      height="220"
+                      width="360"
+                      height="240"
                     />
-                    <div className="film-photo-caption">
-                      <span className="film-tag-pill">{item.tag}</span>
-                      <span className="film-dish-title">{item.title}</span>
-                      <span className="film-dish-category">{item.category}</span>
-                    </div>
                   </div>
 
                   {/* Bottom Sprocket Perforations Bar */}
@@ -712,10 +706,8 @@ export default function Home() {
                       <span className="sprocket-hole" />
                       <span className="sprocket-hole" />
                       <span className="sprocket-hole" />
-                    </div>
-                    <div className="film-meta-code">
-                      <span className="film-type">SAFETY FILM</span>
-                      <span className="film-specs">ISO 400 • 24 FPS</span>
+                      <span className="sprocket-hole" />
+                      <span className="sprocket-hole" />
                     </div>
                   </div>
                 </div>

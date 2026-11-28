@@ -82,9 +82,9 @@ export const FILM_STRIP_PHOTOS = [
   },
   {
     id: 'film-12',
-    title: 'Weekend Katta Parties',
+    title: 'Weekend Garden Dining',
     category: 'Friends & Family',
-    image: '/assets/party_maitrikatta_ambernatheat.webp',
+    image: '/assets/IMG_20250126_220117.webp',
     tag: 'TOGETHER ALWAYS'
   },
   {
@@ -166,9 +166,9 @@ export const FILM_STRIP_PHOTOS = [
   },
   {
     id: 'film-24',
-    title: 'Chicken Kebab Skewers',
-    category: 'Flame Kissed',
-    image: '/assets/chicken-kebab.webp',
-    tag: 'CHARCOAL FIRED'
+    title: 'Clay Pot Chicken Handi',
+    category: 'Slow Simmered',
+    image: '/assets/dishes/chicken-handi.webp',
+    tag: 'AGRI SPECIAL'
   }
 ];
