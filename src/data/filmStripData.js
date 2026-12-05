@@ -21,7 +21,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-03',
     title: 'Starlit Pergola Dining',
     category: 'Garden Vibes',
-    image: '/assets/maitri-pergola-night.webp',
+    image: '/assets/unnamed (4).webp',
     tag: 'OPEN AIR'
   },
   {
@@ -49,7 +49,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-07',
     title: 'Agri Thali Feast',
     category: 'Asli Swad',
-    image: '/assets/maitri-table-feast.webp',
+    image: '/assets/real/dish-tandoori-feast-flatlay.webp',
     tag: 'TRADITION'
   },
   {
@@ -63,7 +63,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-09',
     title: 'Garden Pavilion Lights',
     category: 'Lush Foliage',
-    image: '/assets/maitri-garden-pavilion.webp',
+    image: '/assets/unnamed (4).webp',
     tag: 'EVENING GLOW'
   },
   {
@@ -91,7 +91,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-13',
     title: 'Crispy Prawns Tawa Fry',
     category: 'Coastal Spices',
-    image: '/assets/prawns-tawa-fry.webp',
+    image: '/assets/real/dish-surmai-manchurian.webp',
     tag: 'SEA FLAVOUR'
   },
   {
@@ -147,7 +147,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-21',
     title: 'Breezy Day Lawn Dining',
     category: 'Fresh Air & Sunlight',
-    image: '/assets/Have-some-time.webp',
+    image: '/assets/unnamed (6).webp',
     tag: 'SUNDAY LUNCH'
   },
   {
@@ -161,7 +161,7 @@ export const FILM_STRIP_PHOTOS = [
     id: 'film-23',
     title: 'Twilight Garden Vista',
     category: 'Ambernath Skies',
-    image: '/assets/editorial-garden-dusk.webp',
+    image: '/assets/real/maitri-entrance-night.webp',
     tag: 'NIGHT SCENE'
   },
   {

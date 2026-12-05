@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
+import { EditorialPageTransition } from '../components/common/MotionPrimitives';
 import {
   MapPin,
   Clock,
   Phone,
   MessageCircle,
   ArrowRight,
-  Sparkles,
   Flame,
-  Heart,
   Compass
 } from 'lucide-react';
 import './About.css';
@@ -89,7 +89,8 @@ function PostalCancellationMark() {
 
 export default function About() {
   return (
-    <div className="our-story-page">
+    <EditorialPageTransition>
+      <div className="our-story-page">
       {/* =========================================================================
           SECTION 01 — OUR STORY INTRODUCTION (Archival Parchment Composition)
           Textured Parchment Paper Canvas with Postage Stamps & Serif Typography
@@ -304,118 +305,115 @@ export default function About() {
       </section>
 
       {/* =========================================================================
-          SECTION 04 — THE KATTA EXPERIENCE
+          SECTION 04 — THE KATTA EXPERIENCE (Asymmetric Editorial Showcase)
           Headline: GOOD FOOD. BETTER COMPANY.
           ========================================================================= */}
       <section className="katta-experience-section" aria-label="The Katta Experience">
+        <div className="katta-experience-ambient" aria-hidden="true" />
         <div className="container-custom">
           <div className="experience-header-row">
             <div>
               <span className="section-vintage-kicker">GARDEN DINING & CELEBRATIONS</span>
-              <h2 className="katta-experience-headline">GOOD FOOD. BETTER COMPANY.</h2>
+              <h2 className="katta-experience-headline">
+                GOOD FOOD. <em>BETTER COMPANY.</em>
+              </h2>
             </div>
-            <p className="experience-header-subcopy">
-              A cinematic look into the lantern-lit pergolas, open lawns, and celebratory tables of Maitri Katta.
-            </p>
+            <div className="experience-header-right">
+              <p className="experience-header-subcopy">
+                A sensory journey through lantern-lit pergolas, lush open lawns, and celebratory family tables at Maitri Katta.
+              </p>
+              <Link to="/gallery" className="experience-gallery-link">
+                <span>Explore Full Gallery</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
 
-          {/* Film-Strip Frames Collage */}
-          <div className="experience-film-collage">
-            {/* Cell 1: Garden Lounge */}
-            <div className="film-strip-card card-span-2">
-              <div className="film-perf-top">
-                {[...Array(8)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-              <div className="film-photo-window">
+          <div className="experience-bento-grid">
+            {[
+              {
+                spanClass: 'exp-card-feature',
+                num: '01',
+                tag: 'SIGNATURE AMBIENCE',
+                title: 'Starry Garden Lounge',
+                desc: 'Under open evening skies wrapped in warm fairy lights and live courtyard screening.',
+                src: '/assets/maitri-garden-lounge-opt.webp',
+                alt: 'Maitri Katta dining garden lounge at night with fairy lights and projector screen',
+                w: 900,
+                h: 520,
+              },
+              {
+                spanClass: 'exp-card-portrait',
+                num: '02',
+                tag: 'CHIKHALOLI • AMBERNATH',
+                title: 'The Welcome Gate',
+                desc: 'Step through bamboo greens and warm glowing lanterns into Ambernath’s garden sanctuary.',
+                src: '/assets/real/maitri-entrance-night.webp',
+                alt: 'Maitri Katta illuminated entrance gate at night',
+                w: 700,
+                h: 520,
+              },
+              {
+                spanClass: 'exp-card-trio',
+                num: '03',
+                tag: 'FLORAL DINING HALL',
+                title: 'Floral Family Canopy',
+                desc: 'Vibrant pop-art murals, hanging blooms, and plush booth seating for multi-generational dinners.',
+                src: '/assets/real/maitri-family-dining-mural.webp',
+                alt: 'Vibrant indoor dining room with hanging florals, neon mural, and families dining at Maitri Katta',
+                w: 500,
+                h: 360,
+              },
+              {
+                spanClass: 'exp-card-trio',
+                num: '04',
+                tag: 'MILESTONES & PARTIES',
+                title: 'Family Celebrations',
+                desc: 'Multi-generational birthdays, anniversaries, and joyful evening feasts.',
+                src: '/assets/Celebrate_your_birthday_at_Mai.webp',
+                alt: 'Authentic family birthday celebration with cakes at Maitri Katta restaurant',
+                w: 500,
+                h: 360,
+              },
+              {
+                spanClass: 'exp-card-trio',
+                num: '05',
+                tag: 'CANDLELIGHT LOUNGE',
+                title: 'Brass & Candlelight',
+                desc: 'Cushioned booth tables lit softly by warm brass table lanterns.',
+                src: '/assets/real/maitri-lounge-candlelight.webp',
+                alt: 'Warm candlelit lounge booth seating with brass lanterns inside Maitri Katta',
+                w: 500,
+                h: 360,
+              },
+            ].map((item, idx) => (
+              <motion.article
+                key={item.title}
+                className={`exp-showcase-card ${item.spanClass}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <img
-                  src="/assets/maitri-garden-lounge-opt.webp"
-                  alt="Maitri Katta dining garden lounge at night with fairy lights and projector screen"
-                  className="experience-collage-img"
+                  src={item.src}
+                  alt={item.alt}
+                  className="exp-showcase-img"
                   loading="lazy"
-                  width="600"
-                  height="340"
+                  width={item.w}
+                  height={item.h}
                 />
-                <div className="collage-caption-tag">
-                  <span className="tag-place">STARRY GARDEN LOUNGE</span>
-                  <span className="tag-desc">Under open evening skies with fairy lights</span>
+                <div className="exp-showcase-scrim" aria-hidden="true" />
+                <div className="exp-showcase-top">
+                  <span className="exp-eyebrow-pill">{item.tag}</span>
+                  <span className="exp-index-num">{item.num}</span>
                 </div>
-              </div>
-              <div className="film-perf-bottom">
-                {[...Array(8)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-            </div>
-
-            {/* Cell 2: Wooden Pergola Cabanas */}
-            <div className="film-strip-card">
-              <div className="film-perf-top">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-              <div className="film-photo-window">
-                <img
-                  src="/assets/maitri-pergola-night.webp"
-                  alt="Illuminated wooden dining pergola with dining guests at night"
-                  className="experience-collage-img"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <div className="collage-caption-tag">
-                  <span className="tag-place">LANTERN PERGOLAS</span>
-                  <span className="tag-desc">Intimate wooden dining cabanas</span>
+                <div className="exp-showcase-bottom">
+                  <h3 className="exp-card-title">{item.title}</h3>
+                  <p className="exp-card-desc">{item.desc}</p>
                 </div>
-              </div>
-              <div className="film-perf-bottom">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-            </div>
-
-            {/* Cell 3: Family Birthday Celebration */}
-            <div className="film-strip-card">
-              <div className="film-perf-top">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-              <div className="film-photo-window">
-                <img
-                  src="/assets/Celebrate_your_birthday_at_Mai.webp"
-                  alt="Authentic family birthday celebration with cakes at Maitri Katta restaurant"
-                  className="experience-collage-img"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <div className="collage-caption-tag">
-                  <span className="tag-place">FAMILY CELEBRATIONS</span>
-                  <span className="tag-desc">Birthdays, milestones & get-togethers</span>
-                </div>
-              </div>
-              <div className="film-perf-bottom">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-            </div>
-
-            {/* Cell 4: Festive Welcome Gateway */}
-            <div className="film-strip-card">
-              <div className="film-perf-top">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-              <div className="film-photo-window">
-                <img
-                  src="/assets/thumb-interactive-1.webp"
-                  alt="Maitri Katta entrance gate with glowing sign and festive decor"
-                  className="experience-collage-img"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <div className="collage-caption-tag">
-                  <span className="tag-place">THE WELCOME GATE</span>
-                  <span className="tag-desc">Your sanctuary for food and nostalgia</span>
-                </div>
-              </div>
-              <div className="film-perf-bottom">
-                {[...Array(6)].map((_, i) => <span key={i} className="perf-hole" />)}
-              </div>
-            </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
@@ -468,7 +466,7 @@ export default function About() {
         {/* Full-width warm restaurant background */}
         <div className="visit-bg-container">
           <img
-            src="/assets/hero-maitri-facade.webp"
+            src="/assets/real/maitri-entrance-night.webp"
             alt="Maitri Katta Family Garden Restaurant facade illuminated at night"
             className="visit-bg-img"
           />
@@ -539,5 +537,6 @@ export default function About() {
         </div>
       </section>
     </div>
+    </EditorialPageTransition>
   );
 }

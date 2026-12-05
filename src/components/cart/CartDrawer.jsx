@@ -56,20 +56,23 @@ export default function CartDrawer() {
     return map;
   }, []);
 
-  // Lock body scroll & listen for Escape key when drawer is open
+  // Lock body scroll & listen for Escape key when drawer is open (Lenis-aware)
   useEffect(() => {
     if (isCartOpen) {
       document.body.style.overflow = 'hidden';
+      window.__maitriLenis?.stop();
       const handleKeyDown = (e) => {
         if (e.key === 'Escape') closeCart();
       };
       window.addEventListener('keydown', handleKeyDown);
       return () => {
         document.body.style.overflow = '';
+        window.__maitriLenis?.start();
         window.removeEventListener('keydown', handleKeyDown);
       };
     } else {
       document.body.style.overflow = '';
+      window.__maitriLenis?.start();
     }
   }, [isCartOpen, closeCart]);
 
@@ -186,7 +189,7 @@ export default function CartDrawer() {
         {/* ===================================================================
             DRAWER SCROLLABLE BODY
             =================================================================== */}
-        <div className="cart-drawer-scrollable">
+        <div className="cart-drawer-scrollable" data-lenis-prevent>
           {items.length === 0 ? (
             /* Empty State */
             <div className="cart-empty-state">

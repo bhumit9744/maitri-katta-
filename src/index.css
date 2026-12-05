@@ -1,41 +1,66 @@
-/* MAITRI KATTA 2.0 — BRAND DESIGN SYSTEM */
+/* ==========================================================================
+   MAITRI KATTA — BRAND DESIGN SYSTEM (SOURCE OF TRUTH)
+   70% Warm Ivory & Cream · 20% Warm Charcoal & Forest Green · 10% Brand Accents
+   ========================================================================== */
 
 :root {
-  /* Brand Color Palette */
-  --color-primary-red: #D71920;
-  --color-logo-yellow: #FFC900;
-  --color-warm-cream: #FFF7E8;
-  --color-charcoal: #241915;
-  --color-deep-red: #981B1E;
+  /* Core Brand Palette (from Maitri Katta Original Logo & References) */
+  --color-ivory: #F7F4EC;
+  --color-cream: #EDE7D9;
+  --color-brand-yellow: #F5C928;
+  --color-vermilion: #D92520;
+  --color-forest: #173D32;
+  --color-charcoal: #28231F;
+  --color-gold: #B99A61;
 
   /* Tonal Derivatives */
-  --color-cream-subtle: #F6EDDC;
-  --color-cream-muted: #E8DCC6;
-  --color-charcoal-muted: #3D2D27;
-  --color-charcoal-faint: rgba(36, 25, 21, 0.08);
-  --color-charcoal-border: rgba(36, 25, 21, 0.16);
-  --color-red-faint: rgba(215, 25, 32, 0.08);
-  --color-yellow-faint: rgba(255, 201, 0, 0.14);
   --color-white: #FFFFFF;
+  --color-card-ivory: #FCFBF7;
+  --color-cream-deep: #E3DBC8;
+  --color-vermilion-dark: #B51B17;
+  --color-forest-dark: #102B23;
+  --color-charcoal-muted: #5A5149;
+  --color-charcoal-soft: #756A60;
+  --color-charcoal-hairline: rgba(40, 35, 31, 0.10);
+  --color-charcoal-border: rgba(40, 35, 31, 0.18);
+  --color-gold-hairline: rgba(185, 154, 97, 0.35);
+  --color-gold-tint: rgba(185, 154, 97, 0.12);
+
+  /* Semantic Aliases across components */
+  --color-espresso: var(--color-charcoal);
+  --color-warm-cream: var(--color-ivory);
+  --color-cream-light: var(--color-card-ivory);
+  --color-terracotta: var(--color-vermilion);
+  --color-terracotta-dark: var(--color-vermilion-dark);
+  --color-primary-red: var(--color-vermilion);
+  --color-deep-red: var(--color-vermilion-dark);
+  --color-logo-yellow: var(--color-brand-yellow);
+  --color-olive: var(--color-forest);
+  --color-soft-black: var(--color-charcoal);
 
   /* Typography */
-  --font-display: 'Anton', 'Archivo Black', sans-serif;
-  --font-headline: 'Barlow Condensed', -apple-system, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-editorial: 'Playfair Display', Georgia, serif;
-  --font-marathi: 'Noto Sans Devanagari', -apple-system, sans-serif;
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-serif-accent: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-marathi: 'Noto Sans Devanagari', sans-serif;
 
-  /* Transitions */
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.2s ease-out;
-  --transition-smooth: 0.35s var(--ease-cinematic);
+  /* Radii & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 4px 20px rgba(40, 35, 31, 0.05);
+  --shadow-card: 0 10px 32px rgba(40, 35, 31, 0.07);
+  --shadow-floating: 0 12px 36px rgba(40, 35, 31, 0.11);
 
-  /* Elevation */
-  --shadow-warm-sm: 0 2px 8px rgba(36, 25, 21, 0.06);
-  --shadow-warm-md: 0 8px 24px rgba(36, 25, 21, 0.1);
-  --shadow-warm-lg: 0 16px 40px rgba(36, 25, 21, 0.14);
-  --shadow-retro: 4px 4px 0px var(--color-charcoal);
-  --shadow-retro-red: 4px 4px 0px var(--color-deep-red);
+  /* Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.24s var(--ease-editorial);
+  --transition-smooth: 0.55s var(--ease-editorial);
+
+  /* Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
 *, *::before, *::after {
@@ -46,262 +71,288 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-warm-cream);
+  background-color: var(--color-ivory);
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Lenis Smooth Scroll Compatibility */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--color-warm-cream);
+  background-color: var(--color-ivory);
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  line-height: 1.6;
-  overflow-x: hidden;
-  selection-background-color: var(--color-logo-yellow);
-  selection-color: var(--color-charcoal);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-logo-yellow);
+  background: var(--color-brand-yellow);
   color: var(--color-charcoal);
 }
 
-/* Base Typography Classes */
-h1, h2, h3, h4, .headline-font {
-  font-family: var(--font-headline);
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
+/* Editorial Typography */
+h1, h2, h3, h4, .editorial-heading {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--color-charcoal);
 }
 
-.headline-expressive {
-  font-family: var(--font-headline);
-  font-weight: 800;
-  font-style: italic;
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  color: var(--color-gold);
 }
 
-.editorial-accent {
+.editorial-italic {
   font-family: var(--font-editorial);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
 }
 
-p, span, a, input, button, select, textarea {
+.marathi-accent {
+  font-family: var(--font-marathi);
+  font-weight: 700;
+}
+
+p, input, button, select, textarea, li {
   font-family: var(--font-body);
 }
 
-/* Image Defaults */
+span, a {
+  font-family: inherit;
+}
+
 img, video {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* Links */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Container */
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Containers */
+.container-editorial,
 .container-custom {
   width: 100%;
-  max-width: 1320px;
+  max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1.25rem, 4vw, 3rem);
-  padding-right: clamp(1.25rem, 4vw, 3rem);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-/* Bollywood Film Strip Element */
-.film-strip-border {
-  position: relative;
-  border-top: 5px solid var(--color-charcoal);
-  border-bottom: 5px solid var(--color-charcoal);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-charcoal) 0px,
-    var(--color-charcoal) 16px,
-    transparent 16px,
-    transparent 28px
-  );
-  height: 12px;
+/* Fine Hairline Dividers */
+.hairline-divider {
   width: 100%;
+  height: 1px;
+  background-color: var(--color-charcoal-hairline);
+  border: none;
 }
 
-/* Retro Stamp / Badge */
-.retro-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-logo-yellow);
-  color: var(--color-charcoal);
-  font-family: var(--font-headline);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.35rem 0.85rem;
-  border: 1.5px solid var(--color-charcoal);
-  box-shadow: 2px 2px 0px var(--color-charcoal);
-}
-
-.retro-badge-red {
-  background-color: var(--color-primary-red);
-  color: var(--color-warm-cream);
-  border-color: var(--color-deep-red);
-  box-shadow: 2px 2px 0px var(--color-deep-red);
-}
-
-/* Button System */
-.btn-primary {
+/* Global Refined Buttons */
+.btn-editorial-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  background-color: var(--color-primary-red);
-  color: var(--color-warm-cream);
-  font-family: var(--font-headline);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.15rem;
+  gap: 0.65rem;
+  background-color: var(--color-vermilion);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.85rem 1.75rem;
-  border: 2px solid var(--color-deep-red);
-  box-shadow: 3px 3px 0px var(--color-charcoal);
+  padding: 0.9rem 1.85rem;
+  border: 1px solid var(--color-vermilion);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(217, 37, 32, 0.22);
 }
 
-.btn-primary:hover {
-  background-color: var(--color-deep-red);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px var(--color-charcoal);
+.btn-editorial-primary:hover {
+  background-color: var(--color-vermilion-dark);
+  border-color: var(--color-vermilion-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(217, 37, 32, 0.28);
 }
 
-.btn-primary:active {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0px var(--color-charcoal);
-}
-
-.btn-secondary {
+.btn-editorial-forest {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  background-color: var(--color-warm-cream);
-  color: var(--color-charcoal);
-  font-family: var(--font-headline);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.15rem;
+  gap: 0.65rem;
+  background-color: var(--color-vermilion);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.85rem 1.75rem;
-  border: 2px solid var(--color-charcoal);
-  box-shadow: 3px 3px 0px var(--color-charcoal);
+  padding: 0.9rem 1.85rem;
+  border: 1px solid var(--color-vermilion);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(217, 37, 32, 0.22);
 }
 
-.btn-secondary:hover {
-  background-color: var(--color-logo-yellow);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px var(--color-charcoal);
+.btn-editorial-forest:hover {
+  background-color: var(--color-vermilion-dark);
+  border-color: var(--color-vermilion-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(217, 37, 32, 0.28);
 }
 
-.btn-secondary:active {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0px var(--color-charcoal);
-}
-
-.btn-yellow {
+.btn-editorial-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  background-color: var(--color-logo-yellow);
-  color: var(--color-charcoal);
-  font-family: var(--font-headline);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.15rem;
+  gap: 0.65rem;
+  background-color: var(--color-vermilion);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.85rem 1.75rem;
-  border: 2px solid var(--color-charcoal);
-  box-shadow: 3px 3px 0px var(--color-charcoal);
+  padding: 0.9rem 1.85rem;
+  border: 1px solid var(--color-vermilion);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.btn-yellow:hover {
-  background-color: #ffe04d;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px var(--color-charcoal);
+.btn-editorial-outline:hover {
+  background-color: var(--color-vermilion-dark);
+  color: var(--color-ivory);
+  border-color: var(--color-vermilion-dark);
+  transform: translateY(-2px);
 }
 
-/* Veg / Non-Veg Indicator Icon */
+.btn-editorial-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: rgba(217, 37, 32, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-editorial-outline-light:hover {
+  background-color: var(--color-vermilion-dark);
+  border-color: #FFFFFF;
+  color: var(--color-ivory);
+  transform: translateY(-2px);
+}
+
+/* Dietary Marks (Small, Crisp Indian FSSAI Style) */
 .food-type-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
 .food-type-icon.veg {
-  border: 2px solid #2e7d32;
-  background-color: #ffffff;
+  border: 1.5px solid #2A6F45;
+  background-color: var(--color-white);
 }
 
 .food-type-icon.veg::after {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: #2e7d32;
+  background-color: #2A6F45;
 }
 
 .food-type-icon.non-veg {
-  border: 2px solid #d32f2f;
-  background-color: #ffffff;
+  border: 1.5px solid var(--color-vermilion);
+  background-color: var(--color-white);
 }
 
 .food-type-icon.non-veg::after {
   content: '';
   width: 0;
   height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-bottom: 9px solid #d32f2f;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-bottom: 6px solid var(--color-vermilion);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-warm-cream);
+  background: var(--color-ivory);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-charcoal-muted);
-  border: 2px solid var(--color-warm-cream);
+  background: var(--color-gold);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-red);
+  background: var(--color-charcoal-muted);
 }

@@ -18,9 +18,12 @@
 
 .story-split-hero-section {
   position: relative;
-  background-color: #ede3cc;
-  border-bottom: 2px solid var(--color-charcoal);
-  padding: 6.5rem 1.5rem 5rem; /* Account for transparent header */
+  background-color: var(--color-ivory, #F7F4EC);
+  background-image: url('/assets/maitri-botanical-pattern.svg');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  border-bottom: 1px solid var(--color-charcoal-hairline);
+  padding: 8.5rem 1.5rem 5rem;
   display: flex;
   justify-content: center;
 }
@@ -34,13 +37,11 @@
 /* Aged Parchment Paper Canvas */
 .story-hero-parchment-col {
   position: relative;
-  padding: 4.5rem 4.5rem 4.5rem;
-  background: 
-    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 50%),
-    linear-gradient(135deg, #fbf5e8 0%, #f3e8cf 100%);
-  border-radius: 20px;
-  box-shadow: 0 16px 48px rgba(36, 25, 21, 0.08);
-  border: 1px solid rgba(180, 150, 110, 0.4);
+  padding: 4.25rem;
+  background: var(--color-card-ivory);
+  border-radius: var(--radius-lg, 20px);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(40, 35, 31, 0.08);
 }
 
 .vintage-parchment-canvas {
@@ -62,11 +63,12 @@
 /* Perforated Postage Stamp Component */
 .vintage-postage-stamp {
   position: relative;
-  width: 78px;
-  height: 94px;
+  width: 88px;
+  height: 106px;
+  overflow: hidden;
   background-color: #f7eedc;
   padding: 5px;
-  box-shadow: 2px 4px 10px rgba(36, 25, 21, 0.2);
+  box-shadow: 2px 4px 10px rgba(33, 23, 15, 0.2);
   transform: rotate(-3deg);
   transition: transform 0.3s ease;
 }
@@ -84,20 +86,20 @@
 .stamp-perforations-border {
   width: 100%;
   height: 100%;
-  border: 2px dashed rgba(36, 25, 21, 0.3);
+  border: 2px dashed rgba(33, 23, 15, 0.3);
   padding: 4px;
   display: flex;
   flex-direction: column;
 }
 
 .stamp-red .stamp-inner-art {
-  background-color: #981B1E;
-  color: #FFF7E8;
+  background-color: var(--color-terracotta-dark, #873E27);
+  color: var(--color-cream, #F3EBDD);
 }
 
 .stamp-yellow .stamp-inner-art {
   background-color: #C99A45;
-  color: #241915;
+  color: var(--color-espresso, #21170F);
 }
 
 .stamp-inner-art {
@@ -157,7 +159,7 @@
   opacity: 0.75;
   transform: rotate(-12deg);
   margin-right: -10px;
-  color: #241915;
+  color: var(--color-espresso, #21170F);
 }
 
 .cancel-circle {
@@ -235,7 +237,7 @@
   color: var(--color-charcoal-muted);
   margin-bottom: 1.75rem;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(36, 25, 21, 0.15);
+  border-bottom: 1px solid rgba(33, 23, 15, 0.15);
   padding-bottom: 0.75rem;
 }
 
@@ -260,7 +262,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1.5px solid rgba(36, 25, 21, 0.15);
+  border-top: 1.5px solid rgba(33, 23, 15, 0.15);
   padding-top: 1.5rem;
   gap: 1.5rem;
   flex-wrap: wrap;
@@ -291,7 +293,7 @@
   border: 1.5px solid var(--color-deep-red);
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(215, 25, 32, 0.06);
+  background: rgba(166, 83, 56, 0.06);
   color: var(--color-deep-red);
   font-family: var(--font-body);
   font-size: 0.75rem;
@@ -331,7 +333,7 @@
 }
 
 .beginning-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(2.6rem, 5vw, 4.2rem);
   line-height: 0.96;
   color: var(--color-charcoal);
@@ -356,8 +358,8 @@
 /* Woodcut Card */
 .archival-woodcut-card {
   background-color: #f6eedb;
-  border: 1px solid rgba(36, 25, 21, 0.2);
-  box-shadow: 4px 6px 18px rgba(36, 25, 21, 0.08);
+  border: 1px solid rgba(33, 23, 15, 0.2);
+  box-shadow: 4px 6px 18px rgba(33, 23, 15, 0.08);
   overflow: hidden;
 }
 
@@ -381,7 +383,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(36, 25, 21, 0.9);
+  background: rgba(33, 23, 15, 0.9);
   color: var(--color-logo-yellow);
   padding: 0.45rem 1rem;
   font-family: var(--font-body);
@@ -412,7 +414,7 @@
 /* Narrative Passenger Ticket Card */
 .beginning-narrative-card {
   background: #fbf6ec;
-  border: 1px dashed rgba(36, 25, 21, 0.3);
+  border: 1px dashed rgba(33, 23, 15, 0.3);
   padding: 2.5rem;
   position: relative;
 }
@@ -425,13 +427,13 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--color-deep-red);
-  border-bottom: 1px solid rgba(36, 25, 21, 0.15);
+  border-bottom: 1px solid rgba(33, 23, 15, 0.15);
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
 .archival-card-title {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 2rem;
   color: var(--color-charcoal);
   margin-bottom: 1rem;
@@ -449,7 +451,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  background: rgba(255, 201, 0, 0.18);
+  background: rgba(214, 167, 106, 0.18);
   border-left: 3px solid var(--color-logo-yellow);
   padding: 0.75rem 1rem;
   margin: 1.5rem 0 2rem;
@@ -471,13 +473,13 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  border-top: 1px dashed rgba(36, 25, 21, 0.2);
+  border-top: 1px dashed rgba(33, 23, 15, 0.2);
   padding-top: 1.5rem;
 }
 
 .pillar-metric .metric-number {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 1.5rem;
   color: var(--color-primary-red);
   line-height: 1;
@@ -518,7 +520,7 @@
 }
 
 .philosophy-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(2.6rem, 5vw, 4rem);
   line-height: 0.98;
   color: var(--color-charcoal);
@@ -560,7 +562,7 @@
   height: 32px;
   background-color: var(--color-charcoal);
   color: var(--color-logo-yellow);
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 1rem;
   display: flex;
   align-items: center;
@@ -598,7 +600,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(215, 25, 32, 0.28);
+  box-shadow: 0 4px 16px rgba(166, 83, 56, 0.28);
   transition: all var(--transition-fast);
 }
 
@@ -615,8 +617,8 @@
   height: 480px;
   background: #fbf5e8;
   padding: 12px;
-  border: 1px solid rgba(36, 25, 21, 0.15);
-  box-shadow: 6px 10px 24px rgba(36, 25, 21, 0.12);
+  border: 1px solid rgba(33, 23, 15, 0.15);
+  box-shadow: 6px 10px 24px rgba(33, 23, 15, 0.12);
 }
 
 .philosophy-dish-photo {
@@ -653,9 +655,9 @@
   position: absolute;
   width: 60px;
   height: 22px;
-  background: rgba(255, 201, 0, 0.55);
+  background: rgba(214, 167, 106, 0.55);
   backdrop-filter: blur(2px);
-  border: 1px dashed rgba(36, 25, 21, 0.2);
+  border: 1px dashed rgba(33, 23, 15, 0.2);
   z-index: 5;
 }
 
@@ -677,10 +679,26 @@
    ========================================================================== */
 
 .katta-experience-section {
-  background-color: var(--color-charcoal);
+  position: relative;
+  overflow: hidden;
+  background-color: #191411;
   color: #FFFFFF;
-  padding: 6.5rem 0;
-  border-bottom: 2px solid var(--color-charcoal);
+  padding: 6.5rem 0 7rem;
+  border-bottom: 1px solid rgba(255, 201, 40, 0.16);
+}
+
+.katta-experience-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(21, 63, 50, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 82%, rgba(255, 201, 40, 0.1) 0%, transparent 65%);
+}
+
+.katta-experience-section .container-custom {
+  position: relative;
+  z-index: 2;
 }
 
 .experience-header-row {
@@ -693,99 +711,192 @@
 }
 
 .katta-experience-headline {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  line-height: 0.96;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
 }
 
-.experience-header-subcopy {
-  font-family: var(--font-editorial);
+.katta-experience-headline em {
   font-style: italic;
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 480px;
+  color: var(--color-logo-yellow, #FFC928);
+  font-weight: 400;
 }
 
-/* Film Strip Frames */
-.experience-film-collage {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 2rem;
-}
-
-.film-strip-card {
-  grid-column: span 4;
-  background-color: #1a120e;
-  border: 1px solid rgba(255, 201, 0, 0.25);
+.experience-header-right {
+  max-width: 460px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.card-span-2 {
-  grid-column: span 12;
+.experience-header-subcopy {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 236, 0.78);
 }
 
-.film-perf-top, .film-perf-bottom {
-  background-color: #120b08;
-  padding: 0.35rem 0.5rem;
-  display: flex;
-  justify-content: space-around;
-  overflow: hidden;
+.experience-gallery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid #E52521;
+  background: #E52521;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(229, 37, 33, 0.25);
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
-.perf-hole {
-  width: 14px;
-  height: 9px;
-  background-color: var(--color-logo-yellow);
-  border-radius: 1.5px;
+.experience-gallery-link:hover {
+  background: #B51B17;
+  border-color: #B51B17;
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
-.film-photo-window {
+/* Asymmetric Modern Bento Mosaic — zero filmstrip sprockets */
+.experience-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.exp-showcase-card {
   position: relative;
-  width: 100%;
-  height: 280px;
+  border-radius: 20px;
   overflow: hidden;
+  background-color: #241c17;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-span-2 .film-photo-window {
-  height: 420px;
+.exp-card-feature {
+  grid-column: span 7;
+  height: 440px;
 }
 
-.experience-collage-img {
+.exp-card-portrait {
+  grid-column: span 5;
+  height: 440px;
+}
+
+.exp-card-trio {
+  grid-column: span 4;
+  height: 310px;
+}
+
+.exp-showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 201, 40, 0.48);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.5);
+}
+
+.exp-showcase-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.film-strip-card:hover .experience-collage-img {
-  transform: scale(1.04);
+.exp-showcase-card:hover .exp-showcase-img {
+  transform: scale(1.06);
 }
 
-.collage-caption-tag {
+.exp-showcase-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 12, 10, 0.35) 0%,
+    rgba(16, 12, 10, 0.05) 38%,
+    rgba(16, 12, 10, 0.55) 68%,
+    rgba(16, 12, 10, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.exp-showcase-top {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.exp-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(20, 16, 13, 0.68);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.exp-index-num {
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 201, 40, 0.85);
+}
+
+.exp-showcase-bottom {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1rem 1.25rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(14, 9, 8, 0.9) 100%);
-  display: flex;
-  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.4rem;
+  z-index: 2;
 }
 
-.tag-place {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  color: var(--color-logo-yellow);
+.exp-card-title {
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+  transition: color 0.3s ease;
 }
 
-.tag-desc {
+.exp-card-feature .exp-card-title {
+  font-size: 1.95rem;
+}
+
+.exp-showcase-card:hover .exp-card-title {
+  color: var(--color-logo-yellow, #FFC928);
+}
+
+.exp-card-desc {
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(255, 248, 236, 0.82);
+  max-width: 46ch;
 }
 
 
@@ -820,7 +931,7 @@
   height: auto;
   object-fit: contain;
   margin-bottom: 0.75rem;
-  filter: drop-shadow(0 6px 14px rgba(36, 25, 21, 0.15));
+  filter: drop-shadow(0 6px 14px rgba(33, 23, 15, 0.15));
 }
 
 .signature-location-tag {
@@ -846,13 +957,13 @@
 }
 
 .line-bold-display {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(3.2rem, 6.5vw, 5.5rem);
   color: var(--color-primary-red);
 }
 
 .line-yellow-display {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(3.2rem, 6.5vw, 5.5rem);
   color: #c48b04; /* Deep warm gold/yellow */
 }
@@ -879,7 +990,7 @@
 .rule-line {
   flex: 1;
   height: 1px;
-  background-color: rgba(36, 25, 21, 0.25);
+  background-color: rgba(33, 23, 15, 0.25);
 }
 
 .rule-symbol {
@@ -947,7 +1058,7 @@
 }
 
 .visit-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(2.6rem, 5.2vw, 4.4rem);
   line-height: 0.96;
   color: #FFFFFF;
@@ -1026,30 +1137,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 2rem;
-  background-color: var(--color-logo-yellow);
-  color: var(--color-charcoal);
-  border-radius: 9999px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  box-shadow: 0 4px 18px rgba(255, 201, 0, 0.35);
-  transition: all var(--transition-fast);
-}
-
-.btn-visit-primary:hover {
-  background-color: #ffd633;
-  transform: translateY(-2px);
-  color: var(--color-charcoal);
-}
-
-.btn-visit-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 2rem;
-  background-color: #25D366;
+  background-color: var(--color-primary-red, #E52521);
   color: #FFFFFF;
   border-radius: 9999px;
   font-family: var(--font-body);
@@ -1057,12 +1145,37 @@
   font-weight: 800;
   letter-spacing: 0.06em;
   text-decoration: none;
-  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 4px 18px rgba(217, 37, 32, 0.28);
+  transition: all var(--transition-fast);
+}
+
+.btn-visit-primary:hover {
+  background-color: var(--color-deep-red, #B51B17);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.btn-visit-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  background-color: var(--color-primary-red, #E52521);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 201, 40, 0.5);
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(217, 37, 32, 0.28);
   transition: all var(--transition-fast);
 }
 
 .btn-visit-whatsapp:hover {
-  background-color: #1eb956;
+  background-color: var(--color-deep-red, #B51B17);
+  border-color: #FFC928;
   transform: translateY(-2px);
   color: #FFFFFF;
 }
@@ -1084,29 +1197,55 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  .film-strip-card {
+  .exp-card-feature,
+  .exp-card-portrait {
     grid-column: span 6;
+    height: 360px;
+  }
+  .exp-card-trio {
+    grid-column: span 4;
+    height: 280px;
   }
 }
 
 @media (max-width: 640px) {
   .story-split-hero-section {
-    padding: 5.5rem 1rem 3.5rem;
+    padding: 5.5rem 1rem 3rem;
   }
   .story-hero-parchment-col {
-    padding: 2.5rem 1.5rem 2.75rem;
+    padding: 2rem 1.25rem 2.25rem;
     border-radius: 14px;
   }
   .parchment-stamps-cluster {
     position: static;
-    margin-bottom: 2rem;
-    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .katta-experience-section,
+  .brand-signature-section,
+  .beginning-section,
+  .philosophy-section,
+  .visit-us-section {
+    padding: 4rem 0;
+  }
+  .visit-actions-row {
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .btn-visit-primary,
+  .btn-visit-whatsapp {
+    width: 100%;
+    justify-content: center;
   }
   .archival-pillars-bar {
     grid-template-columns: 1fr;
   }
-  .film-strip-card {
+  .exp-card-feature,
+  .exp-card-portrait,
+  .exp-card-trio {
     grid-column: span 12;
+    height: 260px;
   }
   .signature-monument-headline .line-bold-display,
   .signature-monument-headline .line-yellow-display {

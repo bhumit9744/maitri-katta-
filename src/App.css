@@ -1,10 +1,10 @@
-/* APP-LEVEL LAYOUT */
+/* APP-LEVEL SHELL */
 
 .maitri-2-app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-warm-cream);
+  background-color: var(--color-ivory);
   color: var(--color-charcoal);
 }
 
@@ -14,20 +14,23 @@
 
 /* Route code-splitting transition spinner */
 .route-loader-wrapper {
-  min-height: 50vh;
+  min-height: 70vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1rem;
   padding: 4rem 1rem;
+  background-color: var(--color-ivory);
 }
 
 .route-loader-spinner {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 3px solid rgba(215, 25, 32, 0.15);
-  border-top-color: var(--color-primary-red, #D71920);
-  animation: routeSpin 0.75s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+  border: 2.5px solid var(--color-cream-deep);
+  border-top-color: var(--color-vermilion);
+  animation: routeSpin 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes routeSpin {

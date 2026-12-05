@@ -33,11 +33,11 @@
   width: 100%;
   max-width: 480px;
   height: 100%;
-  background-color: var(--color-warm-cream, #FFF7E8);
+  background-color: var(--color-ivory, #F7F4EC);
   display: flex;
   flex-direction: column;
-  box-shadow: -12px 0 40px rgba(20, 14, 11, 0.38);
-  border-left: 1px solid rgba(215, 25, 32, 0.18);
+  box-shadow: -12px 0 40px rgba(40, 35, 31, 0.25);
+  border-left: 1px solid rgba(40, 35, 31, 0.12);
   animation: cartSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   overflow: hidden;
   position: relative;
@@ -59,10 +59,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.35rem;
-  background: linear-gradient(135deg, #8C161D 0%, #701117 100%);
-  color: #FFF7E8;
-  border-bottom: 2.5px solid #FFC900;
+  padding: 1rem 1.35rem;
+  background-color: var(--color-charcoal, #28231F);
+  color: var(--color-ivory, #F7F4EC);
+  border-bottom: 2px solid var(--color-brand-yellow, #F5C928);
   flex-shrink: 0;
   gap: 1rem;
 }
@@ -88,19 +88,19 @@
 }
 
 .cart-header-kicker {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #FFC900;
+  color: var(--color-gold, #D6A76A);
 }
 
 .cart-header-title {
-  font-family: var(--font-display, 'Playfair Display', serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #FFF7E8;
+  font-family: var(--font-editorial, 'Cormorant Garamond', serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-cream, #F3EBDD);
   margin: 0;
   display: inline-flex;
   align-items: baseline;
@@ -109,10 +109,10 @@
 }
 
 .cart-count-badge {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #FFC900;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-gold, #D6A76A);
 }
 
 .cart-header-close-btn {
@@ -185,10 +185,10 @@
 }
 
 .segmented-tab.is-active {
-  background-color: #FFC900;
-  color: #241915;
+  background-color: var(--color-brand-yellow, #F5C928);
+  color: var(--color-charcoal, #28231F);
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(36, 25, 21, 0.1);
+  box-shadow: 0 2px 6px rgba(40, 35, 31, 0.1);
   position: relative;
 }
 
@@ -196,11 +196,11 @@
   content: '';
   position: absolute;
   bottom: 2px;
-  left: 20%;
-  right: 20%;
+  left: 22%;
+  right: 22%;
   height: 2px;
-  background-color: #D71920;
-  border-radius: 2px;
+  background-color: var(--color-vermilion, #D92520);
+  border-radius: 1px;
 }
 
 /* --------------------------------------------------------------------------
@@ -736,16 +736,17 @@
   justify-content: center;
   gap: 0.65rem;
   width: 100%;
-  background: linear-gradient(135deg, #D71920 0%, #BA141A 100%);
-  color: #FFF7E8;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
-  font-size: 0.925rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.85rem 1.25rem;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 247, 232, 0.25);
-  box-shadow: 0 4px 14px rgba(215, 25, 32, 0.35);
+  background-color: var(--color-vermilion, #D92520);
+  color: var(--color-ivory, #F7F4EC);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-vermilion, #D92520);
+  box-shadow: 0 4px 14px rgba(217, 37, 32, 0.25);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -753,8 +754,8 @@
 }
 
 .btn-signature-whatsapp:hover {
-  background: linear-gradient(135deg, #BA141A 0%, #9E1015 100%);
-  box-shadow: 0 6px 18px rgba(215, 25, 32, 0.45);
+  background-color: var(--color-vermilion-dark, #B51B17);
+  border-color: var(--color-vermilion-dark, #B51B17);
   transform: translateY(-1px);
 }
 

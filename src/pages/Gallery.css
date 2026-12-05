@@ -16,9 +16,9 @@
 
 .gallery-editorial-hero {
   position: relative;
-  padding: 6.5rem 0 3.75rem;
-  background-color: #FFF7E8;
-  border-bottom: 1.5px solid rgba(156, 23, 28, 0.18);
+  padding: 8.5rem 0 3.75rem;
+  background-color: var(--color-ivory, #F7F4EC);
+  border-bottom: 1px solid var(--color-charcoal-hairline);
   text-align: center;
   overflow: hidden;
 }
@@ -27,15 +27,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(180deg, rgba(255, 247, 232, 0.6) 0%, rgba(246, 234, 214, 0.75) 100%),
-    url('/assets/maitri-food-doodle-pattern.svg');
+  background-image: url('/assets/maitri-botanical-pattern.svg');
   background-repeat: repeat;
-  background-size: 100% 100%, 160px 160px;
+  background-size: 220px 220px;
   background-position: center;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .gallery-hero-inner {
@@ -64,7 +62,7 @@
 }
 
 .gallery-giant-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(3rem, 7vw, 5.2rem);
   line-height: 0.94;
   color: var(--color-charcoal);
@@ -94,12 +92,12 @@
 .gallery-filter-bar {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background-color: #ffffff;
-  padding: 0.4rem 0.5rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(36, 25, 21, 0.12);
-  box-shadow: 0 4px 16px rgba(36, 25, 21, 0.05);
+  gap: 0.45rem;
+  background-color: var(--color-card-ivory, #FCFBF7);
+  padding: 0.35rem;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--color-charcoal-hairline);
+  box-shadow: var(--shadow-subtle);
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -110,11 +108,13 @@
   gap: 0.4rem;
   background: none;
   border: none;
-  padding: 0.55rem 1.15rem;
-  border-radius: 9999px;
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill, 9999px);
   font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-charcoal-muted);
   cursor: pointer;
   transition: all 0.25s ease;
@@ -122,13 +122,13 @@
 
 .filter-tab-pill:hover {
   color: var(--color-primary-red);
-  background-color: rgba(215, 25, 32, 0.05);
+  background-color: rgba(166, 83, 56, 0.05);
 }
 
 .filter-tab-pill.is-active {
-  background-color: var(--color-charcoal);
+  background-color: var(--color-primary-red, #E52521);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(36, 25, 21, 0.2);
+  box-shadow: 0 2px 8px rgba(217, 37, 32, 0.25);
 }
 
 .filter-count {
@@ -143,7 +143,7 @@
 .gallery-spread-section {
   position: relative;
   padding: 4.5rem 0 5.5rem;
-  background-color: #FFF7E8;
+  background-color: var(--color-ivory, #F7F4EC);
   overflow: hidden;
 }
 
@@ -151,11 +151,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('/assets/maitri-food-doodle-pattern.svg');
+  background-image: url('/assets/maitri-botanical-pattern.svg');
   background-repeat: repeat;
-  background-size: 160px 160px;
+  background-size: 220px 220px;
   background-position: center;
-  opacity: 0.55;
+  opacity: 0.65;
   pointer-events: none;
   z-index: 0;
 }
@@ -171,19 +171,19 @@
 /* Base Editorial Card */
 .gallery-editorial-card {
   position: relative;
-  background-color: #f0e6d2;
-  border-radius: 14px;
+  background-color: var(--color-card-ivory);
+  border-radius: var(--radius-md, 14px);
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(36, 25, 21, 0.06);
-  border: 1px solid rgba(36, 25, 21, 0.08);
+  border: 1px solid rgba(40, 35, 31, 0.08);
+  box-shadow: var(--shadow-subtle);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gallery-editorial-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(36, 25, 21, 0.14);
-  border-color: rgba(215, 25, 32, 0.3);
+  box-shadow: 0 16px 36px rgba(33, 23, 15, 0.14);
+  border-color: rgba(166, 83, 56, 0.3);
 }
 
 .editorial-frame-inner {
@@ -211,9 +211,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(36, 25, 21, 0.1) 0%,
-    rgba(36, 25, 21, 0.4) 45%,
-    rgba(36, 25, 21, 0.92) 100%
+    rgba(33, 23, 15, 0.1) 0%,
+    rgba(33, 23, 15, 0.4) 45%,
+    rgba(33, 23, 15, 0.92) 100%
   );
   opacity: 0;
   display: flex;
@@ -247,7 +247,7 @@
 }
 
 .hover-photo-title {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 1.35rem;
   line-height: 1.1;
   color: #ffffff;
@@ -310,7 +310,7 @@
 
 .gallery-closing-section {
   background-color: #f7eedc;
-  border-top: 1px solid rgba(36, 25, 21, 0.1);
+  border-top: 1px solid rgba(33, 23, 15, 0.1);
   padding: 5.5rem 0 6rem;
   text-align: center;
 }
@@ -330,12 +330,12 @@
 .film-hole-dash {
   width: 14px;
   height: 8px;
-  background-color: rgba(36, 25, 21, 0.25);
+  background-color: rgba(33, 23, 15, 0.25);
   border-radius: 2px;
 }
 
 .gallery-closing-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: clamp(2.6rem, 5.5vw, 4.4rem);
   line-height: 0.96;
   color: var(--color-charcoal);
@@ -375,7 +375,7 @@
   letter-spacing: 0.06em;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(215, 25, 32, 0.25);
+  box-shadow: 0 4px 16px rgba(166, 83, 56, 0.25);
 }
 
 .btn-gallery-menu:hover {
@@ -388,9 +388,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background-color: var(--color-logo-yellow);
-  color: var(--color-charcoal);
+  background-color: var(--color-primary-red, #E52521);
+  color: #ffffff;
   padding: 0.95rem 2.25rem;
+  border: 1px solid rgba(255, 201, 40, 0.45);
   border-radius: 9999px;
   font-family: var(--font-body);
   font-size: 0.88rem;
@@ -398,13 +399,14 @@
   letter-spacing: 0.06em;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(255, 201, 0, 0.3);
+  box-shadow: 0 4px 14px rgba(217, 37, 32, 0.25);
 }
 
 .btn-gallery-whatsapp:hover {
-  background-color: #ffd426;
+  background-color: var(--color-deep-red, #B51B17);
+  border-color: #FFC928;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 201, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(217, 37, 32, 0.35);
 }
 
 /* ==========================================================================
@@ -543,7 +545,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: rgba(36, 25, 21, 0.85);
+  background-color: rgba(33, 23, 15, 0.85);
   border: 1.5px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
   display: flex;
@@ -577,7 +579,7 @@
 }
 
 .lightbox-caption-card {
-  background: rgba(36, 25, 21, 0.7);
+  background: rgba(33, 23, 15, 0.7);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
@@ -585,7 +587,7 @@
 }
 
 .lightbox-photo-title {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 1.5rem;
   color: #ffffff;
   margin-bottom: 0.25rem;
@@ -657,13 +659,20 @@
   }
 
   .gallery-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+    padding: 0.45rem;
     border-radius: 16px;
     width: 100%;
   }
 
   .filter-tab-pill {
-    padding: 0.45rem 0.85rem;
-    font-size: 0.78rem;
+    justify-content: center;
+    text-align: center;
+    padding: 0.56rem 0.5rem;
+    font-size: 0.71rem;
+    letter-spacing: 0.04em;
   }
 
   .gallery-spread-section {
@@ -683,7 +692,7 @@
   .frame-feature-7,
   .frame-tall-5 {
     grid-column: span 1;
-    height: 320px;
+    height: 255px;
   }
 
   /* Keep mobile frames touch-friendly and always reveal scene title */
@@ -693,7 +702,7 @@
     background: linear-gradient(
       180deg,
       transparent 50%,
-      rgba(36, 25, 21, 0.85) 100%
+      rgba(33, 23, 15, 0.85) 100%
     );
   }
 

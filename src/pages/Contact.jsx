@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
+import { EditorialPageTransition } from '../components/common/MotionPrimitives';
+import CustomerReviewsSection from '../components/common/CustomerReviewsSection';
 import {
   MapPin,
   Phone,
   Clock,
   MessageCircle,
-  Calendar,
   Users,
   UtensilsCrossed,
   Sparkles,
-  ArrowRight,
   ArrowUpRight,
   Plus,
   Minus,
@@ -130,7 +130,8 @@ export default function Contact() {
   ];
 
   return (
-    <div className="contact-editorial-page">
+    <EditorialPageTransition>
+      <div className="contact-editorial-page">
       {/* =========================================================================
           01. COMPACT EDITORIAL HERO SECTION
           ========================================================================= */}
@@ -256,7 +257,7 @@ export default function Contact() {
             </div>
 
             {/* RIGHT SIDE — RESERVE YOUR TABLE */}
-            <div className="contact-reservation-column">
+            <div className="contact-reservation-column" id="reserve">
               <div className="reservation-editorial-card">
                 <div className="reservation-card-header">
                   <span className="editorial-kicker">TABLE RESERVATIONS</span>
@@ -460,8 +461,8 @@ export default function Contact() {
             <div className="map-location-card">
               <div className="location-card-photo-box">
                 <img
-                  src="/assets/editorial-garden-photo.webp"
-                  alt="Maitri Katta welcoming open-air garden walkway"
+                  src="/assets/real/maitri-entrance-night.webp"
+                  alt="Maitri Katta welcoming open-air garden entrance"
                   className="location-card-photo"
                   loading="lazy"
                   width="400"
@@ -551,6 +552,16 @@ export default function Contact() {
       </section>
 
       {/* =========================================================================
+          04B. CUSTOMER REVIEWS (ALL 20 VERIFIED GOOGLE REVIEWS)
+          ========================================================================= */}
+      <CustomerReviewsSection
+        limit={20}
+        kicker="20 VERIFIED GOOGLE REVIEWS"
+        title="WHAT OUR GUESTS SAY."
+        subtitle="Verified feedback from 6,500+ diners across Ambernath & Badlapur—from spontaneous weeknight dinners to big family celebrations."
+      />
+
+      {/* =========================================================================
           05. FINAL EDITORIAL CTA
           ========================================================================= */}
       <section className="contact-final-cta" aria-label="Closing Call to Action">
@@ -583,5 +594,6 @@ export default function Contact() {
         </div>
       </section>
     </div>
+    </EditorialPageTransition>
   );
 }

@@ -1,0 +1,335 @@
+/* ==========================================================================
+   CUSTOMER GOOGLE REVIEWS SECTION (Used on Home [Top 9] & Contact [Top 20])
+   ========================================================================== */
+
+.customer-reviews-section {
+  position: relative;
+  padding: clamp(4.75rem, 8vw, 7rem) 0;
+  background-color: var(--color-ivory, #F7F4EC);
+  background-image: url('/assets/maitri-botanical-pattern.svg');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  border-top: 1px solid var(--color-charcoal-hairline);
+  border-bottom: 1px solid var(--color-charcoal-hairline);
+  overflow-x: clip;
+}
+
+.reviews-top-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.reviews-heading-col {
+  min-width: 0;
+}
+
+.reviews-lead-copy {
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-charcoal-muted);
+  max-width: 520px;
+}
+
+.reviews-google-card {
+  background-color: var(--color-card-ivory, #FCFBF7);
+  border: 1px solid rgba(41, 37, 31, 0.1);
+  border-radius: 20px;
+  padding: 1.45rem 1.55rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.google-score-lockup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.google-big-rating {
+  font-family: var(--font-editorial);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--color-charcoal);
+}
+
+.google-score-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.google-stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.google-reviews-total {
+  font-size: 0.84rem;
+  color: var(--color-charcoal-muted);
+}
+
+.google-reviews-total strong {
+  color: var(--color-charcoal);
+}
+
+.reviews-subscore-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.reviews-subscore-chips span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-charcoal-muted);
+  background-color: var(--color-ivory, #F7F4EC);
+  border: 1px solid rgba(41, 37, 31, 0.1);
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+}
+
+.reviews-subscore-chips strong {
+  color: var(--color-vermilion);
+}
+
+.btn-google-reviews-cta {
+  width: 100%;
+  padding: 0.8rem 1.4rem;
+}
+
+/* Editorial Cards Grid */
+.reviews-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.2vw, 1.75rem);
+  align-items: stretch;
+}
+
+.review-editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(41, 37, 31, 0.09);
+  border-radius: 18px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  box-shadow: 0 8px 26px rgba(41, 37, 31, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-editorial-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 201, 40, 0.65);
+  box-shadow: 0 16px 34px rgba(41, 37, 31, 0.09);
+}
+
+.review-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.review-author-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.review-avatar-circle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-local-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #FFC928;
+  color: #29251F;
+  border: 1.5px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-author-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.review-author-name {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-author-stats {
+  font-size: 0.72rem;
+  color: var(--color-charcoal-muted);
+  line-height: 1.3;
+}
+
+.review-quote-glyph {
+  color: rgba(217, 37, 32, 0.25);
+  flex-shrink: 0;
+}
+
+.review-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.review-stars-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.review-date-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-charcoal-muted);
+}
+
+.review-new-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid rgba(217, 37, 32, 0.35);
+  background-color: rgba(217, 37, 32, 0.08);
+  color: var(--color-vermilion);
+}
+
+.review-visit-context {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-forest, #153F32);
+}
+
+.review-body-text {
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  flex: 1;
+}
+
+.review-tags-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(41, 37, 31, 0.1);
+}
+
+.review-scores-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  color: var(--color-charcoal-muted);
+}
+
+.review-scores-strip strong {
+  color: var(--color-charcoal);
+}
+
+.review-dish-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.review-dish-chip {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory, #F7F4EC);
+  border: 1px solid rgba(41, 37, 31, 0.1);
+  border-radius: 9999px;
+  padding: 0.2rem 0.55rem;
+}
+
+.review-owner-reply {
+  margin-top: auto;
+  padding: 0.65rem 0.75rem;
+  border-left: 2.5px solid #FFC928;
+  background-color: rgba(247, 244, 236, 0.75);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: var(--color-charcoal-muted);
+}
+
+.owner-reply-label {
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-right: 0.3rem;
+}
+
+@media (max-width: 1024px) {
+  .reviews-top-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews-masonry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .customer-reviews-section {
+    padding: 3.5rem 0;
+  }
+
+  .reviews-google-card {
+    padding: 1.15rem;
+  }
+
+  .google-big-rating {
+    font-size: 2.45rem;
+  }
+
+  .reviews-masonry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .review-editorial-card {
+    padding: 1.1rem;
+  }
+}

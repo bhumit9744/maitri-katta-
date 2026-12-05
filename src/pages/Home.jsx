@@ -1,1018 +1,918 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCart } from '../context/CartContext';
+import { MENU_ITEMS } from '../data/menuData';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
 import { GOOGLE_REVIEWS_DATA } from '../data/googleReviews';
-import { FILM_STRIP_PHOTOS } from '../data/filmStripData';
+import { EditorialPageTransition, EDITORIAL_EASE } from '../components/common/MotionPrimitives';
+import CustomerReviewsSection from '../components/common/CustomerReviewsSection';
 import {
   ArrowRight,
-  MessageCircle,
-  MapPin,
-  Clock,
-  Phone,
+  ArrowUpRight,
   Plus,
   Check,
-  Sparkles,
-  Soup,
-  Trees,
-  Users,
-  ChevronLeft,
-  ChevronRight,
-  Star
+  MessageCircle,
+  MapPin,
+  Star,
+  Calendar
 } from 'lucide-react';
 import './Home.css';
 
-// Minimal Inline Google Multi-color Icon
-function GoogleIcon({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-      />
-    </svg>
-  );
-}
+gsap.registerPlugin(ScrollTrigger);
 
-// Authentic Maitri Katta Photography for Hero Slideshow
+// Hero background photography slideshow scenes
 const HERO_SLIDES = [
   {
-    src: '/assets/hero-maitri-facade.webp',
-    alt: 'Maitri Katta Restaurant illuminated warm facade and main entrance signboard',
-    title: 'Illuminated Facade & Entrance Gate',
-    location: 'Ambernath East',
+    src: '/assets/real/maitri-garden-lantern-hall.webp',
+    alt: 'Maitri Katta lantern-lit dining hall and garden lounge at night',
   },
   {
-    src: '/assets/maitri-pergola-night.webp',
-    alt: 'Maitri Katta outdoor dining under warm glowing bamboo lanterns and wooden pergolas',
-    title: 'Lantern Pergolas & Night Garden',
-    location: 'Open-Air Seating',
+    src: '/assets/real/dish-tandoori-feast-flatlay.webp',
+    alt: 'Tandoori feast spread with blistered naans and smoky kebabs',
   },
   {
-    src: '/assets/maitri-garden-pavilion.webp',
-    alt: 'Maitri Katta garden pavilion with starlit dinner tables and greenery',
-    title: 'Garden Pavilion & Lush Palms',
-    location: 'Family Dining Lawn',
+    src: '/assets/real/maitri-entrance-night.webp',
+    alt: 'Maitri Katta illuminated entrance archway at night',
   },
   {
-    src: '/assets/maitri-garden-lounge-opt.webp',
-    alt: 'Evening garden lounge with cozy cushioned seating and fairy lights',
-    title: 'Evening Garden Lounge',
-    location: 'Fairy-Lit Ambiance',
+    src: '/assets/real/dish-royal-starter-platter.webp',
+    alt: 'Royal sizzling crispy platter feast at Maitri Katta',
   },
   {
-    src: '/assets/maitri-table-feast.webp',
-    alt: 'Family and friends enjoying evening dinner feast at Maitri Katta',
-    title: 'Starlit Feasts & Gatherings',
-    location: 'Celebration Kattas',
+    src: '/assets/real/maitri-lounge-candlelight.webp',
+    alt: 'Candlelit wooden booths inside Maitri Katta lounge',
   },
 ];
 
-// Curated Blockbuster Signature Dishes for Interactive Slideshow
-const SIGNATURE_DISHES_SLIDES = [
+// Editorial Menu Chapters powered dynamically from real MENU_ITEMS data
+const HOME_MENU_CATEGORIES = [
   {
-    id: 'agri-mutton-lapeta',
-    name: 'Mutton Lapeta (Agri Special)',
-    category: 'Agri Heritage',
-    price: 750,
-    isVeg: false,
-    tag: 'Agri Signature Heritage',
-    badge: 'Chef’s Masterpiece',
-    description: 'Slow-simmered tender goat mutton coated in dark stone-ground Agri masala, roasted dry coconut, and black peppercorn.',
-    image: '/assets/mutton-lapeta.webp',
-    features: ['Stone-Ground Spices', 'Slow Clay Embers', 'Rich Dark Gravy'],
+    id: 'starters',
+    label: 'Starters',
+    subtitle: 'Crisp Tawa & Coastal Appetisers',
+    image: '/assets/real/dish-chicken-skewers-masala.webp',
+    filterCategories: ['starters'],
   },
   {
-    id: 'chicken-dum-biryani',
-    name: 'Chicken Dum Biryani (Handi)',
-    category: 'Dum Pukht Biryani',
-    price: 380,
-    isVeg: false,
-    tag: 'Dum Pukht Legend',
-    badge: 'Guest Favourite',
-    description: 'Fragrant long-grain basmati rice layered with succulent chicken, Kashmiri saffron, fried golden onions, and fresh mint sealed on charcoal dum.',
-    image: '/assets/dishes/mutton-dum-biryani.webp',
-    features: ['Aromatic Saffron Dum', 'Tender Chicken', 'Served with Raita'],
-  },
-  {
-    id: 'tandoori-kebab-skewers',
-    name: 'Charcoal Tandoori Kebab Skewers',
-    category: 'Clay Tandoor',
-    price: 399,
-    isVeg: false,
-    tag: 'Clay Tandoor Roast',
-    badge: 'Live Grill Sizzle',
-    description: 'Char-grilled skewers of tender chicken tikka and spiced seekh kebabs roasted fresh over smoking charcoal embers with lemon and chaat masala.',
-    image: '/assets/IMG-20250504-WA0004.webp',
-    features: ['Smoking Charcoal Grill', 'Hung Curd Marinade', 'Mint Chutney Dip'],
-  },
-  {
-    id: 'chicken-lollipop',
-    name: 'Chicken Lollipop (Crispy)',
-    category: 'Starters',
-    price: 290,
-    isVeg: false,
-    tag: 'Crispy Starter',
-    badge: 'House Special',
-    description: 'Crispy fried chicken wings frenched and tossed in spicy house Schezwan glaze with crunchy golden garlic and fresh green chillies.',
-    image: '/assets/Indulge_in_the_crispy,_tender_.webp',
-    features: ['Signature Crunch', 'House Schezwan Dip', 'Crowd Favourite'],
-  },
-  {
-    id: 'dragon-chicken',
-    name: 'Dragon Chicken (Crispy Wok)',
-    category: 'Chinese Wok',
-    price: 290,
-    isVeg: false,
-    tag: 'Indo-Chinese Blockbuster',
-    badge: 'Spicy & Tangy',
-    description: 'Fiery wok-tossed crispy chicken tenders tossed with whole dry red chillies, crunchy toasted cashew nuts, and fresh scallions in dark glaze.',
+    id: 'chinese',
+    label: 'Chinese',
+    subtitle: 'High-Flame Indo-Chinese Wok',
     image: '/assets/dragon-chicken.webp',
-    features: ['Wok-Hei Char', 'Toasted Cashew Crunch', 'Fiery Dark Glaze'],
+    filterCategories: ['chinese'],
   },
   {
-    id: 'butter-chicken',
-    name: 'Butter Chicken & Garlic Naan',
-    category: 'Curries & Gravies',
-    price: 420,
-    isVeg: false,
-    tag: 'Mughlai Royalty',
-    badge: 'Creamy Classic',
-    description: 'Tender tandoori chicken simmered in velvety tomato-cashew makhani gravy enriched with fresh butter and cream, paired with hot garlic naan.',
-    image: '/assets/dishes/butter-chicken.webp',
-    features: ['Velvety Makhani Gravy', 'Fresh Cream & Butter', 'Tandoori Garlic Naan'],
+    id: 'indian-main',
+    label: 'Indian Main Course',
+    subtitle: 'Stone-Ground Agri & Royal Gravies',
+    image: '/assets/mutton-lapeta.webp',
+    filterCategories: ['agri', 'main-course'],
   },
   {
-    id: 'paneer-tikka-angara',
-    name: 'Paneer Tikka Angara',
-    category: 'Vegetarian Pride',
-    price: 320,
-    isVeg: true,
-    tag: 'Charcoal Vegetarian Pride',
-    badge: '100% Pure Veg',
-    description: 'Large cubes of fresh cottage cheese marinated in spiced curd, mustard oil, and ground spices, roasted to smoky perfection over open charcoal.',
-    image: '/assets/dishes/paneer-tandoor-special.webp',
-    features: ['Fresh Malai Paneer', 'Smoky Charcoal Char', 'Crunchy Bell Peppers'],
+    id: 'tandoor',
+    label: 'Tandoor',
+    subtitle: 'Smoky Charcoal Clay Oven Roasts',
+    image: '/assets/real/dish-royal-starter-platter.webp',
+    filterCategories: ['tandoor'],
   },
   {
-    id: 'ghavan-solkadhi-thali',
-    name: 'Traditional Ghavan & Solkadhi Thali',
-    category: 'Konkan Heritage',
-    price: 180,
-    isVeg: true,
-    tag: 'Agri Konkan Heritage',
-    badge: 'Authentic Traditional',
-    description: 'Lacy, feather-light traditional rice crepes served with authentic cooling pink kokum-coconut milk Solkadhi and homestyle fresh chutney.',
-    image: '/assets/IMG-20250212-WA0027.webp',
-    features: ['Lacy Rice Crepes', 'Fresh Coconut Solkadhi', 'Grandma’s Recipe'],
+    id: 'breads',
+    label: 'Breads',
+    subtitle: 'Tandoor Naans, Ghavan & Handi Rice',
+    image: '/assets/real/dish-tandoori-feast-flatlay.webp',
+    filterCategories: ['breads-rice'],
+  },
+  {
+    id: 'desserts',
+    label: 'Desserts',
+    subtitle: 'Sizzling Brownies & Earthen Kulfi',
+    image: '/assets/dishes/sizzling-brownie.webp',
+    filterCategories: ['desserts'],
+  },
+  {
+    id: 'beverages',
+    label: 'Beverages',
+    subtitle: 'Konkani Solkadhi & Crafted Coolers',
+    image: '/assets/dishes/blue-lagoon.webp',
+    filterCategories: ['mocktails'],
   },
 ];
+
+// Curated Ambience Gallery Frames using authentic restaurant photography
+const AMBIENCE_GALLERY = [
+  {
+    id: 'amb-1',
+    title: 'The Lantern Dining Hall',
+    caption: 'Warm string lights, screened evenings & cushioned family booths.',
+    image: '/assets/real/maitri-garden-lantern-hall.webp',
+  },
+  {
+    id: 'amb-2',
+    title: 'Candlelit Lounge',
+    caption: 'Intimate wooden tables lit by warm brass table lanterns.',
+    image: '/assets/real/maitri-lounge-candlelight.webp',
+  },
+  {
+    id: 'amb-3',
+    title: 'Garden Pergola Courtyard',
+    caption: 'Woven bamboo lamps and tropical greens under open Ambernath skies.',
+    image: '/assets/unnamed (4).webp',
+  },
+  {
+    id: 'amb-4',
+    title: 'Floral Family Canopy',
+    caption: 'Vibrant pop-art walls and comfortable seating for multi-generational dinners.',
+    image: '/assets/real/maitri-family-dining-mural.webp',
+  },
+  {
+    id: 'amb-6',
+    title: 'Retro Bollywood Legends Wall',
+    caption: 'Nostalgic hand-painted cinema portraits celebrating classic Indian warmth.',
+    image: '/assets/real/maitri-bollywood-legends-mural.webp',
+  },
+];
+
+// Build a seamless, deduplicated collection combining curated ambience + all authentic gallery images
+const CONTINUOUS_SLIDESHOW_IMAGES = (() => {
+  const seen = new Set();
+  const combined = [];
+
+  AMBIENCE_GALLERY.forEach((item) => {
+    if (!seen.has(item.image)) {
+      seen.add(item.image);
+      combined.push(item);
+    }
+  });
+
+  GALLERY_ITEMS.forEach((item) => {
+    if (!seen.has(item.image)) {
+      seen.add(item.image);
+      combined.push({
+        id: `gal-${item.id}`,
+        title: item.title,
+        caption: item.caption,
+        image: item.image,
+      });
+    }
+  });
+
+  return combined;
+})();
 
 export default function Home() {
   const { addToCart } = useCart();
-  const [addedItem, setAddedItem] = useState(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [currentDishSlide, setCurrentDishSlide] = useState(0);
-  const [isDishPaused, setIsDishPaused] = useState(false);
-  const [touchStart, setTouchStart] = useState(null);
-  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [activeMenuCat, setActiveMenuCat] = useState('starters');
+  const [addedDishId, setAddedDishId] = useState(null);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const pageRef = useRef(null);
 
-  // Automatic hero slideshow transition every 5.5 seconds
+  // Smooth auto-crossfading hero background slideshow
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
+      setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+
     return () => clearInterval(timer);
   }, []);
 
-  // Automatic signature dishes slideshow transition every 5 seconds (pauses on hover)
-  useEffect(() => {
-    if (isDishPaused) return;
-    const timer = setInterval(() => {
-      setCurrentDishSlide((prev) => (prev + 1) % SIGNATURE_DISHES_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isDishPaused]);
+  // Resolve signature dishes directly from real MENU_ITEMS
+  const signatureDishes = useMemo(() => {
+    const kepsa = MENU_ITEMS.find((i) => i.id === 'chicken-kepsa');
+    const muttonLapeta = MENU_ITEMS.find((i) => i.id === 'agri-mutton-lapeta');
+    const surmai = MENU_ITEMS.find((i) => i.id === 'surmai-tawa-fry');
+    return {
+      featured: kepsa,
+      supporting: [muttonLapeta, surmai].filter(Boolean),
+    };
+  }, []);
 
-  const handleAddDish = (dish) => {
+  const currentMenuCatObj = useMemo(
+    () => HOME_MENU_CATEGORIES.find((c) => c.id === activeMenuCat) || HOME_MENU_CATEGORIES[0],
+    [activeMenuCat]
+  );
+
+  const currentMenuDishes = useMemo(() => {
+    return MENU_ITEMS.filter((item) =>
+      currentMenuCatObj.filterCategories.includes(item.category)
+    ).slice(0, 6);
+  }, [currentMenuCatObj]);
+
+  const handleQuickAdd = (dish) => {
     addToCart(dish);
-    setAddedItem(dish.id);
-    setTimeout(() => setAddedItem(null), 1800);
+    setAddedDishId(dish.id);
+    setTimeout(() => {
+      setAddedDishId((curr) => (curr === dish.id ? null : curr));
+    }, 1500);
   };
 
-  const handleDishTouchStart = (e) => {
-    setTouchStart(e.targetTouches[0].clientX);
-  };
+  // GSAP + ScrollTrigger Restrained Choreography
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
 
-  const handleDishTouchEnd = (e) => {
-    if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-    if (diff > 50) {
-      // swipe left -> next slide
-      setCurrentDishSlide((prev) => (prev + 1) % SIGNATURE_DISHES_SLIDES.length);
-    } else if (diff < -50) {
-      // swipe right -> prev slide
-      setCurrentDishSlide(
-        (prev) => (prev - 1 + SIGNATURE_DISHES_SLIDES.length) % SIGNATURE_DISHES_SLIDES.length
+    const ctx = gsap.context(() => {
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .fromTo(
+          '.hero-clip-line',
+          { clipPath: 'inset(0 0 100% 0)', y: 28, opacity: 0 },
+          {
+            clipPath: 'inset(0 0 0% 0)',
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            stagger: 0.12,
+          },
+          0.2
+        )
+        .fromTo(
+          '.hero-fade-in',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.1 },
+          0.55
+        );
+
+      // Gentle Hero Parallax
+      gsap.to('.hero-parallax-wrap', {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.cinematic-hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      // Restrained Image Mask Reveals
+      gsap.utils.toArray('.gsap-reveal-frame').forEach((frame) => {
+        const img = frame.querySelector('img');
+        gsap.fromTo(
+          frame,
+          { clipPath: 'inset(8% 0% 8% 0%)', opacity: 0.35 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 1.0,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.08 },
+            {
+              scale: 1.0,
+              duration: 1.2,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: frame,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        }
+      });
+
+      // Staggered Text Fades
+      gsap.utils.toArray('.gsap-stagger-block').forEach((block) => {
+        const children = block.querySelectorAll('.gsap-stagger-item');
+        if (!children.length) return;
+        gsap.fromTo(
+          children,
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: block,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Final CTA Parallax
+      gsap.fromTo(
+        '.final-cta-bg-img',
+        { yPercent: -8, scale: 1.08 },
+        {
+          yPercent: 8,
+          scale: 1.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.final-cta-section',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
       );
-    }
-    setTouchStart(null);
-  };
+    }, pageRef);
 
-  const currentDish = SIGNATURE_DISHES_SLIDES[currentDishSlide];
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="home-fluid-page">
-      {/* =========================================================================
-          SECTION 01 — HERO (Full-width, Immersive Video & Illuminated Facade)
-          ========================================================================= */}
-      <section className="hero-fluid-section" aria-label="Welcome to Maitri Katta">
-        {/* Full-width edge-to-edge photo slideshow of authentic Maitri Katta restaurant */}
-        <div className="hero-media-backdrop" aria-label="Restaurant photo slideshow">
-          {HERO_SLIDES.map((slide, idx) => (
-            <div
-              key={slide.src}
-              className={`hero-slide-item ${idx === currentSlide ? 'is-active-slide' : ''}`}
-              aria-hidden={idx !== currentSlide}
-            >
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                className="hero-slide-image"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                fetchPriority={idx === 0 ? 'high' : 'low'}
-                width="1920"
-                height="1080"
-              />
+    <EditorialPageTransition>
+      <div className="editorial-home" ref={pageRef}>
+        {/* =========================================================================
+            SECTION 01 — CINEMATIC HERO
+            ========================================================================= */}
+        <section className="cinematic-hero" aria-label="Welcome to Maitri Katta">
+          <div className="hero-media-layer" aria-hidden="true">
+            <div className="hero-parallax-wrap">
+              {HERO_SLIDES.map((slide, idx) => (
+                <img
+                  key={slide.src}
+                  src={slide.src}
+                  alt={idx === 0 ? slide.alt : ''}
+                  className={`hero-bg-img ${idx === heroSlideIdx ? 'is-active' : ''}`}
+                  loading="eager"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  decoding="async"
+                  width="1920"
+                  height="1080"
+                />
+              ))}
             </div>
-          ))}
-          {/* Subtle cinematic gradient overlay for high contrast text readability */}
-          <div className="hero-cinematic-scrim" />
-        </div>
+            <div className="hero-warm-overlay" />
+          </div>
 
-        {/* Foreground Content */}
-        <div className="container-custom hero-fluid-inner">
-          <div className="hero-text-block">
-            <span className="hero-eyebrow">
-              AMBERNATH'S FAVOURITE FOOD DESTINATION
-            </span>
+          <div className="container-editorial hero-foreground">
+            <div className="hero-content-wrap">
+              <h1 className="hero-display-headline">
+                <span className="hero-clip-wrap">
+                  <span className="hero-clip-line">GOOD FOOD.</span>
+                </span>
+                <span className="hero-clip-wrap">
+                  <span className="hero-clip-line">GREAT COMPANY.</span>
+                </span>
+                <span className="hero-clip-wrap">
+                  <span className="hero-clip-line is-brand-yellow">BEAUTIFUL MEMORIES.</span>
+                </span>
+              </h1>
 
-            <h1 className="hero-giant-headline">
-              <span className="headline-part-red">KHANA BHI.</span>
-              <span className="headline-part-yellow">KAHANI BHI.</span>
-            </h1>
+              <p className="hero-supporting-copy hero-fade-in">
+                Where every meal brings everyone closer.
+              </p>
 
-            <p className="hero-lead-copy">
-              Where every meal becomes a memory.
+              <div className="hero-cta-row hero-fade-in">
+                <Link to="/menu" className="btn-editorial-primary">
+                  <span>Explore Menu</span>
+                  <ArrowRight size={16} strokeWidth={1.8} />
+                </Link>
+                <Link to="/contact#reserve" className="btn-editorial-outline-light">
+                  <span>Reserve Your Table</span>
+                  <Calendar size={15} strokeWidth={1.6} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="hero-bottom-bar hero-fade-in">
+              <span>Open Daily · 12:00 PM – 12:00 AM</span>
+
+              <div className="hero-slide-dots" role="tablist" aria-label="Hero background scenes">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === heroSlideIdx}
+                    aria-label={`Show scene ${idx + 1}`}
+                    className={`hero-slide-dot ${idx === heroSlideIdx ? 'is-active' : ''}`}
+                    onClick={() => setHeroSlideIdx(idx)}
+                  />
+                ))}
+              </div>
+
+              <span className="hero-scroll-hint">Scroll to Discover</span>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 02 — BRAND STORY
+            ========================================================================= */}
+        <section className="editorial-story-section" aria-label="Our Brand Story">
+          <div className="container-editorial">
+            <div className="story-asymmetric-grid">
+              {/* Left: Asymmetric Photography Composition */}
+              <div className="story-visual-column">
+                <div className="story-main-frame gsap-reveal-frame">
+                  <img
+                    src="/assets/real/maitri-entrance-night.webp"
+                    alt="Illuminated night entrance gateway to Maitri Katta Family Garden Restaurant"
+                    className="story-main-img"
+                    loading="lazy"
+                    width="1024"
+                    height="683"
+                  />
+                </div>
+
+                <div className="story-inset-frame">
+                  <img
+                    src="/assets/real/maitri-bollywood-legends-mural.webp"
+                    alt="Hand-painted vintage Bollywood legends wall mural inside Maitri Katta"
+                    className="story-inset-img"
+                    loading="lazy"
+                    width="809"
+                    height="1024"
+                  />
+                  <span className="inset-frame-caption">
+                    Retro Cinema Lounge · Interior Wall
+                  </span>
+                </div>
+              </div>
+
+              {/* Right: Narrative Column */}
+              <div className="story-text-column gsap-stagger-block">
+                <h2 className="editorial-section-title gsap-stagger-item">
+                  A LITTLE MORE THAN JUST A MEAL.
+                </h2>
+
+                <div className="story-editorial-lead gsap-stagger-item">
+                  <p>
+                    In Marathi, a <em>Katta</em> is more than a gathering spot—it is the anchor of every unhurried evening, every milestone toast, and every heartfelt conversation shared over steaming plates.
+                  </p>
+                  <p>
+                    Born in the quiet garden lanes of Ambernath East, Maitri Katta pairs stone-ground Agri-Konkani traditions and smoky clay-oven craftsmanship with an open-air setting designed for families, friends, and multi-generational celebrations.
+                  </p>
+                </div>
+
+                <div className="story-metrics-row gsap-stagger-item">
+                  <div className="story-metric">
+                    <span className="metric-num">6,500+</span>
+                    <span className="metric-label">Google Reviews</span>
+                  </div>
+                  <div className="story-metric">
+                    <span className="metric-num">67+</span>
+                    <span className="metric-label">Fresh Dishes</span>
+                  </div>
+                  <div className="story-metric">
+                    <span className="metric-num">12–12</span>
+                    <span className="metric-label">Open Daily</span>
+                  </div>
+                </div>
+
+                <div className="gsap-stagger-item">
+                  <Link to="/about" className="editorial-text-link">
+                    <span>Read Our Story</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 03 — SIGNATURE DISHES (Muted Cream Backdrop + Warm Charcoal Card Accents)
+            ========================================================================= */}
+        <section className="signature-dishes-section" aria-label="Signature Dishes">
+          <div className="container-editorial">
+            <div className="signature-header-row gsap-stagger-block">
+              <div>
+                <h2 className="editorial-section-title gsap-stagger-item">
+                  SIGNATURE CREATIONS.
+                </h2>
+              </div>
+              <p className="signature-header-note gsap-stagger-item">
+                Prepared fresh to order using stone-ground Agri spices, slow charcoal embers, and coastal catch.
+              </p>
+            </div>
+
+            <div className="signature-asymmetric-grid">
+              {/* Large Featured Dish */}
+              {signatureDishes.featured && (
+                <article className="signature-featured-card">
+                  <div className="signature-featured-frame gsap-reveal-frame">
+                    <img
+                      src={signatureDishes.featured.image}
+                      alt={signatureDishes.featured.name}
+                      className="signature-img"
+                      loading="lazy"
+                      width="812"
+                      height="1024"
+                    />
+                  </div>
+                  <div className="signature-item-meta">
+                    <div className="signature-meta-top">
+                      <div className="signature-title-group">
+                        <span
+                          className={`food-type-icon ${signatureDishes.featured.isVeg ? 'veg' : 'non-veg'}`}
+                        />
+                        <h3 className="signature-dish-name">{signatureDishes.featured.name}</h3>
+                      </div>
+                      <span className="signature-dish-price">₹{signatureDishes.featured.price}</span>
+                    </div>
+                    <p className="signature-dish-desc">{signatureDishes.featured.description}</p>
+                    <button
+                      type="button"
+                      className="btn-signature-add"
+                      onClick={() => handleQuickAdd(signatureDishes.featured)}
+                    >
+                      {addedDishId === signatureDishes.featured.id ? (
+                        <>
+                          <Check size={14} />
+                          <span>Added to Order</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus size={14} />
+                          <span>Add to Order</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </article>
+              )}
+
+              {/* Two Supporting Dishes Stacked */}
+              <div className="signature-supporting-column">
+                {signatureDishes.supporting.map((dish) => (
+                  <article key={dish.id} className="signature-supporting-card">
+                    <div className="signature-supporting-frame gsap-reveal-frame">
+                      <img
+                        src={dish.image}
+                        alt={dish.name}
+                        className="signature-img"
+                        loading="lazy"
+                        width="768"
+                        height="1024"
+                      />
+                    </div>
+                    <div className="signature-item-meta">
+                      <div className="signature-meta-top">
+                        <div className="signature-title-group">
+                          <span
+                            className={`food-type-icon ${dish.isVeg ? 'veg' : 'non-veg'}`}
+                          />
+                          <h3 className="signature-dish-name">{dish.name}</h3>
+                        </div>
+                        <span className="signature-dish-price">₹{dish.price}</span>
+                      </div>
+                      <p className="signature-dish-desc">{dish.description}</p>
+                      <button
+                        type="button"
+                        className="btn-signature-add"
+                        onClick={() => handleQuickAdd(dish)}
+                      >
+                        {addedDishId === dish.id ? (
+                          <>
+                            <Check size={14} />
+                            <span>Added to Order</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={14} />
+                            <span>Add to Order</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="signature-footer-cta">
+              <Link to="/menu" className="btn-editorial-forest">
+                <span>Explore Full Menu</span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 04 — THE AMBIENCE ("WHERE STORIES BEGIN.")
+            ========================================================================= */}
+        <section className="ambience-editorial-section" aria-label="The Ambience">
+          <div className="container-editorial">
+            <div className="ambience-header-split gsap-stagger-block">
+              <div>
+                <h2 className="editorial-section-title gsap-stagger-item">
+                  WHERE STORIES BEGIN.
+                </h2>
+              </div>
+              <div className="ambience-header-right gsap-stagger-item">
+                <p className="ambience-lead-copy">
+                  Lantern-lit garden lawns, warm interior booths, floral canopies, and glowing pergolas built for lingering twilight conversations.
+                </p>
+                <Link to="/experiences" className="editorial-text-link">
+                  <span>Explore Dining Spaces</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="ambience-gallery-viewport" aria-label="Continuous photo slideshow of Maitri Katta">
+            <div className="ambience-horizontal-track is-continuous-marquee">
+              {CONTINUOUS_SLIDESHOW_IMAGES.map((item, idx) => (
+                <figure key={`slide-a-${item.id}`} className="ambience-gallery-slide">
+                  <div className="ambience-slide-frame">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="ambience-slide-img"
+                      loading={idx < 5 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      width="900"
+                      height="640"
+                    />
+                  </div>
+                  <figcaption className="ambience-slide-caption">
+                    <h3 className="ambience-slide-title">{item.title}</h3>
+                    <p className="ambience-slide-desc">{item.caption}</p>
+                  </figcaption>
+                </figure>
+              ))}
+
+              {/* Seamless duplicate pass for infinite wrap */}
+              {CONTINUOUS_SLIDESHOW_IMAGES.map((item) => (
+                <figure
+                  key={`slide-b-${item.id}`}
+                  className="ambience-gallery-slide"
+                  aria-hidden="true"
+                >
+                  <div className="ambience-slide-frame">
+                    <img
+                      src={item.image}
+                      alt=""
+                      className="ambience-slide-img"
+                      loading="lazy"
+                      decoding="async"
+                      width="900"
+                      height="640"
+                    />
+                  </div>
+                  <figcaption className="ambience-slide-caption">
+                    <p className="ambience-slide-title">{item.title}</p>
+                    <p className="ambience-slide-desc">{item.caption}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 05 — THE MENU (Botanical Paper Menu Preview)
+            ========================================================================= */}
+        <section className="home-menu-preview-section" id="menu-showcase" aria-label="Interactive Menu Explorer">
+          <div className="container-editorial">
+            <div className="menu-showcase-header gsap-stagger-block">
+              <div>
+                <h2 className="editorial-section-title gsap-stagger-item">
+                  FROM THE KITCHEN.
+                </h2>
+              </div>
+              <Link to="/menu" className="btn-editorial-outline gsap-stagger-item">
+                <span>View Full Menu</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div className="home-menu-tabs" role="tablist" aria-label="Menu Categories">
+              {HOME_MENU_CATEGORIES.map((cat) => {
+                const isSelected = activeMenuCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`home-menu-tab ${isSelected ? 'is-active' : ''}`}
+                    onClick={() => setActiveMenuCat(cat.id)}
+                  >
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMenuCat}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                className="home-menu-paper-card"
+              >
+                <div className="home-menu-visual">
+                  <div className="home-menu-visual-frame">
+                    <img
+                      src={currentMenuCatObj.image}
+                      alt={currentMenuCatObj.label}
+                      className="home-menu-visual-img"
+                      loading="lazy"
+                      width="800"
+                      height="960"
+                    />
+                  </div>
+                  <div className="home-menu-visual-caption">
+                    <h3 className="visual-cap-title">{currentMenuCatObj.label}</h3>
+                    <p className="visual-cap-sub">{currentMenuCatObj.subtitle}</p>
+                  </div>
+                </div>
+
+                <div className="home-menu-ledger">
+                  {currentMenuDishes.map((dish) => (
+                    <div key={dish.id} className="home-ledger-row">
+                      <div className="home-ledger-left">
+                        <span
+                          className={`food-type-icon ${dish.isVeg ? 'veg' : 'non-veg'}`}
+                        />
+                        <div>
+                          <h4 className="home-ledger-name">{dish.name}</h4>
+                          <p className="home-ledger-desc">{dish.description}</p>
+                        </div>
+                      </div>
+
+                      <div className="home-ledger-right">
+                        <span className="home-ledger-price">₹{dish.price}</span>
+                        <button
+                          type="button"
+                          className={`btn-home-ledger-add ${addedDishId === dish.id ? 'is-added' : ''}`}
+                          onClick={() => handleQuickAdd(dish)}
+                        >
+                          {addedDishId === dish.id ? (
+                            <>
+                              <Check size={13} />
+                              <span>Added</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus size={13} />
+                              <span>Add</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="home-ledger-bottom">
+                    <Link
+                      to={`/menu?category=${currentMenuCatObj.filterCategories[0]}`}
+                      className="editorial-text-link"
+                    >
+                      <span>See All {currentMenuCatObj.label}</span>
+                      <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 06 — CELEBRATIONS ("EVERY GATHERING DESERVES GREAT FOOD.")
+            ========================================================================= */}
+        <section className="celebrations-editorial-section" aria-label="Celebrations & Gatherings">
+          <div className="container-editorial">
+            <div className="celebrations-grid">
+              <div className="celebrations-copy-col gsap-stagger-block">
+                <h2 className="editorial-section-title gsap-stagger-item">
+                  EVERY GATHERING DESERVES GREAT FOOD.
+                </h2>
+                <p className="celebrations-lead gsap-stagger-item">
+                  From milestone birthday dinners under glowing string lights to Sunday family feasts and lively weekend reunions—our lawn and indoor halls welcome every celebration warmly.
+                </p>
+
+                <ul className="celebrations-occasions-list gsap-stagger-item">
+                  <li>Family Dinners &amp; Dedicated Family Seating</li>
+                  <li>Birthday Celebrations &amp; Cake-Cutting Tables</li>
+                  <li>Group Gatherings &amp; Match-Night Screenings</li>
+                  <li>Special Occasions &amp; Custom Feast Platters</li>
+                </ul>
+
+                <div className="celebrations-trust-card gsap-stagger-item">
+                  <div className="trust-stars">
+                    {[...Array(5)].map((_, idx) => (
+                      <Star key={idx} size={13} fill="#F5C928" stroke="#F5C928" />
+                    ))}
+                    <span className="trust-score">{GOOGLE_REVIEWS_DATA.googleRating} / 5</span>
+                  </div>
+                  <p className="trust-quote">
+                    “A perfect place to enjoy great food and create beautiful memories.”
+                  </p>
+                  <span className="trust-meta">
+                    {GOOGLE_REVIEWS_DATA.totalReviewsCount} Verified Google Ratings
+                  </span>
+                </div>
+              </div>
+
+              <div className="celebrations-visual-col">
+                <div className="celebration-primary-frame gsap-reveal-frame">
+                  <img
+                    src="/assets/real/maitri-family-dining-mural.webp"
+                    alt="Families dining together under Maitri Katta floral canopies"
+                    className="celebration-img"
+                    loading="lazy"
+                    width="698"
+                    height="1024"
+                  />
+                </div>
+                <div className="celebration-secondary-frame gsap-reveal-frame">
+                  <img
+                    src="/assets/Celebrate_your_birthday_at_Mai.webp"
+                    alt="Birthday family gathering at Maitri Katta"
+                    className="celebration-img"
+                    loading="lazy"
+                    width="1080"
+                    height="1080"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 07 — FINAL CTA ("YOUR TABLE IS WAITING.")
+            ========================================================================= */}
+        <section className="final-cta-section" aria-label="Reserve or Order">
+          <div className="final-cta-bg-wrap" aria-hidden="true">
+            <img
+              src="/assets/real/maitri-garden-lantern-hall.webp"
+              alt="Maitri Katta lantern-lit dining hall and cushioned family booths"
+              className="final-cta-bg-img"
+              loading="lazy"
+              width="1376"
+              height="768"
+            />
+            <div className="final-cta-scrim" />
+          </div>
+
+          <div className="container-editorial final-cta-foreground gsap-stagger-block">
+            <h2 className="final-cta-headline gsap-stagger-item">
+              YOUR TABLE IS WAITING.
+            </h2>
+            <p className="final-cta-subcopy gsap-stagger-item">
+              Open daily 12:00 PM – 12:00 AM · Pawar Section, Near Panvelkar Green City, Ambernath East.
             </p>
 
-            {/* Two Primary Actions */}
-            <div className="hero-actions-group">
-              <Link to="/menu" className="btn-hero-primary">
-                <span>Explore Menu</span>
-                <ArrowRight size={18} />
+            <div className="final-cta-buttons gsap-stagger-item">
+              <Link to="/contact#reserve" className="btn-editorial-primary">
+                <Calendar size={16} />
+                <span>Book a Table</span>
               </Link>
 
               <a
                 href={RESTAURANT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-hero-glass"
+                className="btn-editorial-yellow"
               >
-                <MessageCircle size={18} className="wa-icon-green" />
-                <span>WhatsApp Ordering</span>
+                <MessageCircle size={16} />
+                <span>Order on WhatsApp</span>
+              </a>
+
+              <a
+                href={RESTAURANT_INFO.address.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-editorial-outline-light"
+              >
+                <MapPin size={16} />
+                <span>Get Directions</span>
               </a>
             </div>
-
-            {/* Bottom 3-Feature Strip */}
-            <div className="hero-features-bar">
-              <div className="feature-pill">
-                <Soup size={18} className="feature-glyph" />
-                <span>Indian & Chinese Cuisine</span>
-              </div>
-              <div className="feature-pill">
-                <Trees size={18} className="feature-glyph" />
-                <span>Family Friendly Garden Seating</span>
-              </div>
-              <div className="feature-pill">
-                <Users size={18} className="feature-glyph" />
-                <span>Perfect for Every Occasion</span>
-              </div>
-            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Minimalist Slideshow Controls & Photo Label */}
-        <div className="hero-slideshow-dock" aria-label="Hero photo navigation">
-          <div className="hero-slide-meta">
-            <span className="slide-counter">0{currentSlide + 1} / 0{HERO_SLIDES.length}</span>
-            <span className="slide-meta-sep">•</span>
-            <span className="slide-meta-title">{HERO_SLIDES[currentSlide].title}</span>
-          </div>
-
-          <div className="hero-slideshow-nav">
-            <button
-              type="button"
-              className="btn-slide-nav-arrow"
-              onClick={() => setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
-              aria-label="Previous Photo"
-            >
-              <ChevronLeft size={16} />
-            </button>
-
-            <div className="hero-slide-indicators">
-              {HERO_SLIDES.map((slide, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className={`slide-indicator-dash ${idx === currentSlide ? 'is-active' : ''}`}
-                  onClick={() => setCurrentSlide(idx)}
-                  aria-label={`Go to photo ${idx + 1}: ${slide.title}`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="btn-slide-nav-arrow"
-              onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
-              aria-label="Next Photo"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 02 — SIGNATURE DISHES SLIDESHOW
-          Interactive Cinematic Carousel of Maitri Katta's Blockbuster Stars
-          ========================================================================= */}
-      <section
-        className="food-editorial-section dishes-slideshow-section"
-        aria-label="Signature Dishes Slideshow"
-        onMouseEnter={() => setIsDishPaused(true)}
-        onMouseLeave={() => setIsDishPaused(false)}
-      >
-        <div className="container-custom">
-          {/* Section Heading & Slide Navigation Controls */}
-          <div className="food-editorial-header dishes-slideshow-header">
-            <div className="header-text-group">
-              <span className="editorial-kicker">KITCHEN SPECIALITIES</span>
-              <h2 className="food-display-title">THE REAL STARS OF OUR MENU.</h2>
-              <p className="food-display-subtitle">
-                Good food needs no introduction. Swipe or slide through our chef’s signature creations.
-              </p>
-            </div>
-
-            {/* Slideshow Top Controls (Counter & Arrows) */}
-            <div className="dishes-slide-controls-dock" aria-label="Signature dishes controls">
-              <div className="dishes-slide-counter">
-                <span className="counter-current">0{currentDishSlide + 1}</span>
-                <span className="counter-slash">/</span>
-                <span className="counter-total">0{SIGNATURE_DISHES_SLIDES.length}</span>
-              </div>
-
-              <div className="dishes-nav-buttons">
-                <button
-                  type="button"
-                  className="btn-dish-nav-arrow"
-                  onClick={() =>
-                    setCurrentDishSlide(
-                      (prev) => (prev - 1 + SIGNATURE_DISHES_SLIDES.length) % SIGNATURE_DISHES_SLIDES.length
-                    )
-                  }
-                  aria-label="Previous signature dish"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="btn-dish-nav-arrow"
-                  onClick={() =>
-                    setCurrentDishSlide((prev) => (prev + 1) % SIGNATURE_DISHES_SLIDES.length)
-                  }
-                  aria-label="Next signature dish"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Active Featured Slide Stage */}
-          <div
-            className="signature-dish-slide-stage"
-            onTouchStart={handleDishTouchStart}
-            onTouchEnd={handleDishTouchEnd}
-          >
-            {/* Left: Large Dish Photo with Badges & Floating Navigation */}
-            <div className="slide-photo-column">
-              <div className="slide-photo-wrapper">
-                <img
-                  key={currentDish.id}
-                  src={currentDish.image}
-                  alt={currentDish.name}
-                  className="slide-hero-photo"
-                />
-                <span className="slide-hero-tag">{currentDish.tag}</span>
-                {currentDish.badge && (
-                  <span className="slide-hero-badge">{currentDish.badge}</span>
-                )}
-
-                {/* Over-image floating slide arrows */}
-                <button
-                  type="button"
-                  className="floating-slide-arrow arrow-left"
-                  onClick={() =>
-                    setCurrentDishSlide(
-                      (prev) => (prev - 1 + SIGNATURE_DISHES_SLIDES.length) % SIGNATURE_DISHES_SLIDES.length
-                    )
-                  }
-                  aria-label="Previous dish photo"
-                >
-                  <ChevronLeft size={22} />
-                </button>
-                <button
-                  type="button"
-                  className="floating-slide-arrow arrow-right"
-                  onClick={() =>
-                    setCurrentDishSlide((prev) => (prev + 1) % SIGNATURE_DISHES_SLIDES.length)
-                  }
-                  aria-label="Next dish photo"
-                >
-                  <ChevronRight size={22} />
-                </button>
-              </div>
-            </div>
-
-            {/* Right: Rich Editorial Content & Add-to-Order */}
-            <div className="slide-details-column">
-              <div className="slide-details-meta">
-                <div className="slide-diet-tag-row">
-                  <span
-                    className={`diet-symbol-box ${currentDish.isVeg ? 'is-veg' : 'is-nonveg'}`}
-                    title={currentDish.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
-                  />
-                  <span className="slide-category-kicker">{currentDish.category}</span>
-                </div>
-
-                <div className="slide-title-price-row">
-                  <h3 className="slide-dish-title">{currentDish.name}</h3>
-                  <span className="slide-dish-price">₹{currentDish.price}</span>
-                </div>
-
-                <p className="slide-dish-desc">{currentDish.description}</p>
-
-                {/* Flavor & Prep Highlights */}
-                {currentDish.features && (
-                  <div className="slide-features-pills">
-                    {currentDish.features.map((feat, i) => (
-                      <span key={i} className="feature-highlight-pill">
-                        <Sparkles size={13} className="feature-sparkle-glyph" />
-                        <span>{feat}</span>
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="slide-actions-row">
-                <button
-                  type="button"
-                  className={`btn-slide-add-order ${addedItem === currentDish.id ? 'is-added' : ''}`}
-                  onClick={() => handleAddDish(currentDish)}
-                >
-                  {addedItem === currentDish.id ? (
-                    <>
-                      <Check size={18} />
-                      <span>ADDED TO ORDER</span>
-                    </>
-                  ) : (
-                    <>
-                      <Plus size={18} />
-                      <span>ADD TO ORDER • ₹{currentDish.price}</span>
-                    </>
-                  )}
-                </button>
-
-                <Link to="/menu" className="btn-slide-explore-menu">
-                  <span>EXPLORE IN MENU</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-
-              {/* Slide Progress Indicator Dots */}
-              <div className="slide-dots-indicator-row" aria-label="Select signature dish">
-                {SIGNATURE_DISHES_SLIDES.map((dish, idx) => (
-                  <button
-                    key={dish.id}
-                    type="button"
-                    className={`slide-dot-pill ${idx === currentDishSlide ? 'is-active-dot' : ''}`}
-                    onClick={() => setCurrentDishSlide(idx)}
-                    aria-label={`Go to slide ${idx + 1}: ${dish.name}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Signature Dishes Thumbnail Tray */}
-          <div className="dishes-thumbnail-tray-container" aria-label="All signature dishes">
-            <div className="thumbnail-tray-header">
-              <span className="tray-label">EXPLORE ALL {SIGNATURE_DISHES_SLIDES.length} SIGNATURE CREATIONS</span>
-              <span className="tray-hint">Click any dish to preview details</span>
-            </div>
-
-            <div className="dishes-thumbnail-strip">
-              {SIGNATURE_DISHES_SLIDES.map((dish, idx) => (
-                <button
-                  key={dish.id}
-                  type="button"
-                  className={`dish-thumb-card ${idx === currentDishSlide ? 'is-active-thumb' : ''}`}
-                  onClick={() => setCurrentDishSlide(idx)}
-                  aria-label={`View ${dish.name}`}
-                >
-                  <div className="thumb-card-img-wrap">
-                    <img src={dish.image} alt={dish.name} className="thumb-card-img" loading="lazy" width="80" height="80" />
-                    {idx === currentDishSlide && (
-                      <span className="thumb-active-pill">NOW SHOWING</span>
-                    )}
-                  </div>
-                  <div className="thumb-card-meta">
-                    <span className="thumb-card-name">{dish.name}</span>
-                    <span className="thumb-card-price">₹{dish.price}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom View Complete Menu Button */}
-          <div className="dishes-slideshow-bottom-cta">
-            <Link to="/menu" className="btn-bottom-full-menu">
-              <span>VIEW COMPLETE 67+ DISHES MENU</span>
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 04 — RESTAURANT EXPERIENCE (Open Asymmetrical Composition)
-          ========================================================================= */}
-      <section className="experience-fluid-section" aria-label="Restaurant Atmosphere">
-        <div className="container-custom">
-          <div className="experience-header-block">
-            <span className="experience-eyebrow">OPEN-AIR AMBIENCE</span>
-            <h2 className="experience-display-title">GOOD FOOD. BETTER COMPANY.</h2>
-            <p className="experience-short-copy">
-              A breezy garden escape. Warm lantern-lit pergolas, open starlit lawns, and joyful family celebrations under Ambernath skies.
-            </p>
-          </div>
-
-          {/* Open Asymmetrical Photographic Layout (No Boxed Cards!) */}
-          <div className="experience-asymmetrical-spread">
-            {/* Commanding Panoramic Feature */}
-            <div className="experience-panoramic-pane">
-              <img
-                src="/assets/Have-some-time.webp"
-                alt="Evening Garden Lounge at Maitri Katta at night with fairy lights and projector screen"
-                className="panoramic-photo"
-                loading="lazy"
-                width="1200"
-                height="600"
-              />
-              <div className="photo-open-caption">
-                <span className="caption-bold">EVENING GARDEN LOUNGE</span>
-                <span className="caption-muted">Fairy lights, plush seating & open skies for conversations that last past midnight</span>
-              </div>
-            </div>
-
-            {/* Triplet of Supporting Authentic Gatherings */}
-            <div className="experience-triplet-row">
-              <div className="triplet-photo-item">
-                <img
-                  src="/assets/maitri-pergola-night.webp"
-                  alt="Illuminated wooden dining pergola at Maitri Katta"
-                  className="triplet-photo"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <span className="triplet-label">LANTERN PERGOLAS</span>
-              </div>
-
-              <div className="triplet-photo-item">
-                <img
-                  src="/assets/Celebrate_your_birthday_at_Mai.webp"
-                  alt="Family birthday celebration at Maitri Katta"
-                  className="triplet-photo"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <span className="triplet-label">FAMILY CELEBRATIONS</span>
-              </div>
-
-              <div className="triplet-photo-item">
-                <img
-                  src="/assets/thumb-interactive-1.webp"
-                  alt="Festive entrance gateway at Maitri Katta"
-                  className="triplet-photo"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                />
-                <span className="triplet-label">THE WELCOME GATE</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 05 — BRAND STORY (A KATTA FULL OF MEMORIES)
-          Vibrant Yellow Canvas, Authentic Narrative, Mudra Hand & Maitri Promise
-          ========================================================================= */}
-      <section className="brand-story-fluid-section" aria-label="Brand Story">
-        {/* Dynamic Curved Film Strip Ribbon Banner */}
-        <div className="brand-film-strip-banner" role="region" aria-label="Dynamic photo film strip of food and moments">
-          {/* Top Curved Divider (Cream to Red Film) */}
-          <div className="filmstrip-curve-divider top" aria-hidden="true">
-            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="film-curve-svg">
-              <path d="M0,0 L1440,0 L1440,24 C1150,38 950,14 720,16 C480,18 250,8 0,28 Z" fill="#f7eedc" />
-            </svg>
-          </div>
-
-          {/* Scrolling Marquee Container */}
-          <div className="filmstrip-marquee-wrapper">
-            <div className="filmstrip-marquee-track">
-              {/* Render items twice to ensure a mathematically seamless, continuous loop */}
-              {[...FILM_STRIP_PHOTOS, ...FILM_STRIP_PHOTOS].map((item, idx) => (
-                <div
-                  className="dynamic-film-cell"
-                  key={`${item.id}-${idx}`}
-                  tabIndex={0}
-                  aria-label={`${item.title} - ${item.category}`}
-                >
-                  {/* Top Sprocket Perforations Bar */}
-                  <div className="film-sprocket-row top" aria-hidden="true">
-                    <div className="sprocket-holes-cluster">
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                    </div>
-                  </div>
-
-                  {/* Pure Photo Aperture Window — Photo Slideshow Only */}
-                  <div className="film-photo-frame">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      title={item.title}
-                      className="film-photo-image"
-                      loading="lazy"
-                      width="360"
-                      height="240"
-                    />
-                  </div>
-
-                  {/* Bottom Sprocket Perforations Bar */}
-                  <div className="film-sprocket-row bottom" aria-hidden="true">
-                    <div className="sprocket-holes-cluster">
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                      <span className="sprocket-hole" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Curved Divider (Red Film to Brand Yellow) */}
-          <div className="filmstrip-curve-divider bottom" aria-hidden="true">
-            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="film-curve-svg">
-              <path d="M0,60 L1440,60 L1440,32 C1150,46 950,22 720,24 C480,26 250,16 0,36 Z" fill="var(--color-logo-yellow)" />
-            </svg>
-          </div>
-        </div>
-
-        <div className="container-custom story-fluid-content">
-          <div className="story-editorial-split">
-            {/* Left Narrative Column */}
-            <div className="story-narrative-block">
-              <span className="story-eyebrow">OUR HERITAGE</span>
-              <h2 className="story-giant-headline">A KATTA FULL OF MEMORIES.</h2>
-
-              <div className="story-prose-paragraphs">
-                <p>
-                  Food brings people together. But what happens when those friends who never show up actually arrive? That's not the time for panic. It's the time for <strong>Maitri Katta</strong>. You plan for eight, but twelve show up. Your cousin brings his new family. Suddenly you're mentally calculating rice portions.
-                </p>
-                <p>
-                  Here's the thing: food in India is how we celebrate, comfort, and say <em>"you matter."</em> Whether it's lunch for fifteen or a family feast for fifty, it needs to be right. Hot curries that steam. Biryani that doesn't clump. Slow-simmered Agri curries that taste like home.
-                </p>
-                <p>
-                  At Maitri Katta, we have one setting: <strong>flawless warmth</strong>. Your dinner for two gets the same love and care as a grand celebration. No exceptions. Festivals, birthdays, weekend kattas, Sunday lunches. Whatever the occasion, whatever the headcount.
-                </p>
-                <p className="story-signoff-line">
-                  Just Maitri it.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Mudra Hand Illustration — Anchored Flush to Very Right Corner of the Page */}
-        <div className="story-mudra-corner-wrapper">
-          <div className="mudra-graphic-container">
-            <div className="falling-spice-dots" aria-hidden="true">
-              <span className="dot dot-a">•</span>
-              <span className="dot dot-b">★</span>
-              <span className="dot dot-c">✦</span>
-              <span className="dot dot-d">m</span>
-              <span className="dot dot-e">s</span>
-            </div>
-            <img
-              src="/assets/brand-story-mudra-hand-transparent.png"
-              alt="Pop-art illustrated Indian hand with alta and bangles in spice pinch mudra gesture"
-              className="mudra-hand-graphic"
-              width="580"
-              height="620"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 05.5 — GOOGLE REVIEWS SHOWCASE (4.1 ★ • 5,500+ VERIFIED RATINGS)
-          ========================================================================= */}
-      <section className="google-reviews-section" aria-label="Google Customer Reviews">
-        <div className="container-custom">
-          {/* Header */}
-          <div className="google-reviews-header">
-            <div className="google-badge-pill">
-              <GoogleIcon size={20} />
-              <span className="google-badge-title">GOOGLE REVIEWS</span>
-              <span className="google-badge-dot">•</span>
-              <span className="google-rating-score">4.1</span>
-              <div className="stars-mini-row" aria-label="4.1 out of 5 stars">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={14} className="star-filled" fill="#FFC900" />
-                ))}
-              </div>
-              <span className="google-reviews-count">({GOOGLE_REVIEWS_DATA.totalReviewsCount} verified ratings)</span>
-            </div>
-
-            <h2 className="reviews-display-title">
-              ASLI SWAD. ASLI TAREEF.
-            </h2>
-            <p className="reviews-display-subtitle">
-              Real stories and honest words from families, celebration hosts, and evening katta regulars in Ambernath.
-            </p>
-
-            {/* Quick Metrics Breakdown */}
-            <div className="reviews-category-metrics">
-              <div className="metric-pill">
-                <span className="metric-label">Garden Ambience</span>
-                <span className="metric-val">4.6 ★</span>
-              </div>
-              <div className="metric-pill">
-                <span className="metric-label">Food & Flavour</span>
-                <span className="metric-val">4.3 ★</span>
-              </div>
-              <div className="metric-pill">
-                <span className="metric-label">Value for Money</span>
-                <span className="metric-val">4.2 ★</span>
-              </div>
-              <div className="metric-pill">
-                <span className="metric-label">Hospitality</span>
-                <span className="metric-val">4.0 ★</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Reviews Grid */}
-          <div className="reviews-cards-grid">
-            {(showAllReviews ? GOOGLE_REVIEWS_DATA.reviews : GOOGLE_REVIEWS_DATA.reviews.slice(0, 6)).map((rev) => (
-              <article key={rev.id} className="google-review-card">
-                <div className="review-card-top">
-                  <div className="reviewer-avatar">
-                    {rev.avatarImg ? (
-                      <img
-                        src={rev.avatarImg}
-                        alt={rev.author}
-                        className="avatar-img-circle"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                        }}
-                      />
-                    ) : null}
-                    <span>{rev.author.charAt(0)}</span>
-                  </div>
-                  <div className="reviewer-info">
-                    <div className="reviewer-name-row">
-                      <h3 className="reviewer-name">{rev.author}</h3>
-                      {rev.verified && (
-                        <span className="verified-check" title="Verified Reviewer">
-                          <Check size={12} />
-                        </span>
-                      )}
-                    </div>
-                    <span className="reviewer-meta">
-                      {rev.authorType} • {rev.reviewsCount}
-                    </span>
-                  </div>
-                  <div className="google-source-icon" title="Verified Google Review">
-                    <GoogleIcon size={18} />
-                  </div>
-                </div>
-
-                <div className="review-rating-row">
-                  <div className="card-stars-row">
-                    {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} size={15} className="star-filled" fill="#FFC900" />
-                    ))}
-                  </div>
-                  <span className="review-date-str">{rev.date}</span>
-                </div>
-
-                <p className="review-card-text">“{rev.text}”</p>
-
-                {rev.favoriteDishes && rev.favoriteDishes.length > 0 && (
-                  <div className="review-dishes-tags">
-                    <span className="dishes-tag-label">Favorites:</span>
-                    {rev.favoriteDishes.map((dishName) => (
-                      <span key={dishName} className="dish-pill-tag">
-                        {dishName}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-
-          {/* Expand / Collapse All Reviews */}
-          {GOOGLE_REVIEWS_DATA.reviews.length > 6 && (
-            <div className="reviews-expand-row">
-              <button
-                type="button"
-                className="btn-expand-reviews"
-                onClick={() => setShowAllReviews(!showAllReviews)}
-              >
-                {showAllReviews ? (
-                  <span>SHOW LESS REVIEWS ↑</span>
-                ) : (
-                  <span>SHOW ALL {GOOGLE_REVIEWS_DATA.reviews.length} VERIFIED REVIEWS ({GOOGLE_REVIEWS_DATA.reviews.length - 6} MORE) ↓</span>
-                )}
-              </button>
-            </div>
-          )}
-
-          {/* Direct CTA Bar */}
-          <div className="reviews-cta-bar">
-            <a
-              href={GOOGLE_REVIEWS_DATA.googleMapsReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-google-read-all"
-            >
-              <GoogleIcon size={18} />
-              <span>READ ALL {GOOGLE_REVIEWS_DATA.totalReviewsCount} GOOGLE REVIEWS</span>
-              <ArrowRight size={16} />
-            </a>
-
-            <a
-              href={GOOGLE_REVIEWS_DATA.googleMapsReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-google-write-review"
-            >
-              <span>WRITE A REVIEW ON GOOGLE ✍️</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 06 — LOCATION & CONTACT (Open, Highly Readable Layout)
-          ========================================================================= */}
-      <section className="location-fluid-section" aria-label="Location and Hours">
-        <div className="container-custom">
-          <div className="location-split-layout">
-            {/* Info Column */}
-            <div className="location-text-details">
-              <span className="location-kicker">VISIT US TODAY</span>
-              <h2 className="location-main-title">
-                YOUR NEXT STOP?<br />MAITRI KATTA.
-              </h2>
-
-              <div className="location-details-list">
-                <div className="location-item">
-                  <MapPin size={22} className="loc-icon" />
-                  <div>
-                    <h3 className="loc-label">Address</h3>
-                    <p className="loc-address">
-                      Pawar Section, Near Panvelkar Green City, Navare Nagar, Ambernath Badlapur Road, Chikhaloli, Ambernath East, Maharashtra 421501.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="location-item">
-                  <Clock size={22} className="loc-icon" />
-                  <div>
-                    <h3 className="loc-label">Opening Hours</h3>
-                    <p className="loc-hours-bold">12 PM–12 AM daily</p>
-                    <span className="loc-hours-sub">Open all 7 days for lunch, family feasts & dinner</span>
-                  </div>
-                </div>
-
-                <div className="location-item">
-                  <Phone size={22} className="loc-icon" />
-                  <div>
-                    <h3 className="loc-label">Direct Phone</h3>
-                    <p>
-                      <a href={`tel:${RESTAURANT_INFO.whatsappNumber}`} className="loc-phone-link">
-                        +91 95610 19972
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Direct Actions */}
-              <div className="location-action-pills">
-                <a href={`tel:${RESTAURANT_INFO.whatsappNumber}`} className="action-pill pill-dark">
-                  <Phone size={16} />
-                  <span>CALL US</span>
-                </a>
-
-                <a
-                  href={RESTAURANT_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action-pill pill-whatsapp"
-                >
-                  <MessageCircle size={16} />
-                  <span>WHATSAPP</span>
-                </a>
-
-                <a
-                  href={RESTAURANT_INFO.address.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action-pill pill-yellow"
-                >
-                  <MapPin size={16} />
-                  <span>GET DIRECTIONS</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Map Frame */}
-            <div className="location-map-wrapper">
-              <iframe
-                title="Maitri Katta Family Garden Restaurant Map"
-                src={RESTAURANT_INFO.address.embedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="location-iframe"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+        {/* =========================================================================
+            SECTION 08 — VERIFIED CUSTOMER GOOGLE REVIEWS (TOP 9 AT LAST)
+            ========================================================================= */}
+        <CustomerReviewsSection
+          limit={9}
+          kicker="VERIFIED GOOGLE REVIEWS"
+          title="LOVED BY OUR GUESTS."
+          subtitle="Real words from families, foodies, and regular katta groups who dine under our Ambernath garden lights."
+        />
+      </div>
+    </EditorialPageTransition>
   );
 }

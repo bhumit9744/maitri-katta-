@@ -469,19 +469,19 @@
 
 @media (max-width: 768px) {
   .refined-footer-root {
-    padding-top: 2rem;
+    padding-top: 1.75rem;
   }
 
   .refined-logo-lockup {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
   }
 
   .refined-marathi-logo {
-    height: 70px;
+    height: 58px;
   }
 
   .refined-slogan-row {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .refined-slogan-line {
@@ -489,31 +489,38 @@
   }
 
   .refined-slogan-text {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     white-space: normal;
   }
 
   .footer-yellow-brush {
-    width: 100px;
+    width: 92px;
   }
 
   .refined-info-grid {
     grid-template-columns: 1fr;
-    row-gap: 2rem;
-    padding-bottom: 2.25rem;
+    row-gap: 1.25rem;
+    padding-bottom: 1.5rem;
   }
 
   .refined-column {
     padding: 0 !important;
     border-right: none !important;
     border-top: none !important;
-    padding-bottom: 1.5rem !important;
+    padding-bottom: 1.15rem !important;
     border-bottom: 1px solid rgba(255, 201, 0, 0.22) !important;
   }
 
   .refined-column.col-social {
     border-bottom: none !important;
     padding-bottom: 0 !important;
+  }
+
+  .btn-pill-directions,
+  .btn-pill-whatsapp {
+    width: 100%;
+    justify-content: center;
+    padding: 0.72rem 1.25rem;
   }
 
   .closing-inner-row {

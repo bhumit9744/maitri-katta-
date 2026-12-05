@@ -1,251 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { EditorialPageTransition } from '../components/common/MotionPrimitives';
 import {
   X,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
   MessageCircle,
-  Camera,
   Maximize2
 } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import './Gallery.css';
-
-// Curated 21 authentic Maitri Katta restaurant photographs
-export const GALLERY_ITEMS = [
-  {
-    id: 1,
-    scene: '01',
-    title: 'Pergola Dining Courtyard',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/maitri-pergola-night.webp',
-    caption: 'Evening dining under handcrafted wicker lanterns with the warm glow of the Maitri Katta garden lights.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-8',
-  },
-  {
-    id: 2,
-    scene: '02',
-    title: 'Actual Tandoor Skewers',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/IMG-20250504-WA0004.webp',
-    caption: 'Live from our clay oven: Pahadi, Banjara and Red Tandoori chicken sizzling fresh off the long metal skewers.',
-    aspect: 'portrait',
-    gridClass: 'frame-tall-4',
-  },
-  {
-    id: 3,
-    scene: '03',
-    title: 'Pahadi Kebab on Slate Platter',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/unnamed (11).webp',
-    caption: 'Charred mint-marinated chicken kebabs served on rustic black slate with spicy tossed cabbage slaw.',
-    aspect: 'landscape',
-    gridClass: 'frame-medium-4',
-  },
-  {
-    id: 4,
-    scene: '04',
-    title: 'Lawn Pavilion at Dusk',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/maitri-garden-pavilion.webp',
-    caption: 'Wide-angle view of the garden lawn with stone paving, candlelit tables and surrounding tropical palms.',
-    aspect: 'landscape',
-    gridClass: 'frame-medium-4',
-  },
-  {
-    id: 5,
-    scene: '05',
-    title: 'Traditional Ghavan & Solkadhi Thali',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/IMG-20250212-WA0027.webp',
-    caption: 'Authentic Maharashtrian feast: lacy rice Ghavan, wild Kokum Solkadhi, dal, country gravies and Gulab Jamun.',
-    aspect: 'portrait',
-    gridClass: 'frame-tall-4',
-  },
-  {
-    id: 6,
-    scene: '06',
-    title: 'Evening Katta with Friends',
-    category: 'celebrations',
-    categoryLabel: 'The People',
-    image: '/assets/unnamed (6).webp',
-    caption: 'Good food tastes better with the crew. A lively family and friends dinner gathering under the pergola rafters.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-8',
-  },
-  {
-    id: 7,
-    scene: '07',
-    title: 'Chicken Lollipop Platter',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/Indulge_in_the_crispy,_tender_.webp',
-    caption: 'Crispy French-trimmed chicken lollipops served with fresh garden salad and spicy Indo-Chinese dipping glaze.',
-    aspect: 'square',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 8,
-    scene: '08',
-    title: 'Main Hall Booth Seating',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/unnamed (2).webp',
-    caption: 'Spacious covered garden dining area with plush mustard and forest green lounge booths for family dinners.',
-    aspect: 'landscape',
-    gridClass: 'frame-medium-4',
-  },
-  {
-    id: 9,
-    scene: '09',
-    title: 'Real Birthday Celebration',
-    category: 'celebrations',
-    categoryLabel: 'The People',
-    image: '/assets/Celebrate_your_birthday_at_Mai.webp',
-    caption: 'A real family celebrating their daughter’s birthday under the garden canopies at Maitri Katta.',
-    aspect: 'square',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 10,
-    scene: '10',
-    title: 'Charcoal Skewer Roast',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/unnamed (12).webp',
-    caption: 'Sizzling tandoori chicken skewers brushed with spicy garlic butter and charred over glowing embers.',
-    aspect: 'square',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 11,
-    scene: '11',
-    title: 'Have Some Time — Night Lounge',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/Have-some-time.webp',
-    caption: 'Our open dining lawn framed by fairy light strings and comfortable garden sofa seating under starlit skies.',
-    aspect: 'landscape',
-    gridClass: 'frame-panoramic-12',
-  },
-  {
-    id: 12,
-    scene: '12',
-    title: 'Grand Party Feast Platter',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/unnamed (7).webp',
-    caption: 'A giant family-sized starter platter laden with sizzling kebabs, tandoori specialties and crisp salads.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-7',
-  },
-  {
-    id: 13,
-    scene: '13',
-    title: '“Party Kab Hai?” Wall Mural',
-    category: 'celebrations',
-    categoryLabel: 'The Moments',
-    image: '/assets/party_maitrikatta_ambernatheat.webp',
-    caption: 'Hand-painted Bollywood caricature on our restaurant wall — the favorite photo-op for families and kids.',
-    aspect: 'portrait',
-    gridClass: 'frame-tall-5',
-  },
-  {
-    id: 14,
-    scene: '14',
-    title: 'Tandoori Tikka with Logo Wall',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/IMG_20250126_220117.webp',
-    caption: 'Freshly baked spicy chicken tandoori tikka served against the official Maitri Katta checkered wall.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-7',
-  },
-  {
-    id: 15,
-    scene: '15',
-    title: 'Pergola Walkway with Vintage Cycle',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/unnamed (4).webp',
-    caption: 'Illuminated stone path flanked by our signature retro blue delivery bicycle and rustic timber pergolas.',
-    aspect: 'portrait',
-    gridClass: 'frame-tall-5',
-  },
-  {
-    id: 16,
-    scene: '16',
-    title: 'Chef Special Gravy Presentation',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/IMG_20250120_203937.webp',
-    caption: 'Slow-simmered rich red curry with hand-carved vegetable garnish, prepared for weekend dinner service.',
-    aspect: 'portrait',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 17,
-    scene: '17',
-    title: 'Covered Dining Lounge',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/unnamed (1).webp',
-    caption: 'Relaxed afternoon lounge area featuring low tables, soft cushions, and the iconic MAITRI KATTA wall.',
-    aspect: 'portrait',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 18,
-    scene: '18',
-    title: 'Rich Red Agri Roast Gravy',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/unnamed (3).webp',
-    caption: 'Country style chicken roasted in stone-ground Agri masala, dried coconut, and peppery dark gravy.',
-    aspect: 'portrait',
-    gridClass: 'frame-tall-4',
-  },
-  {
-    id: 19,
-    scene: '19',
-    title: 'Candlelit Feast Table',
-    category: 'garden',
-    categoryLabel: 'The Garden',
-    image: '/assets/maitri-table-feast.webp',
-    caption: 'Fragrant Dum Biryani in copper handi, fresh tandoor grills and fresh mint coolers at twilight.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-8',
-  },
-  {
-    id: 20,
-    scene: '20',
-    title: 'Crispy Desi Chinese Starter',
-    category: 'food',
-    categoryLabel: 'The Food',
-    image: '/assets/unnamed (5).webp',
-    caption: 'Fiery wok-tossed crispy chicken tossed with spring onions, green chillies, and toasted sesame crunch.',
-    aspect: 'portrait',
-    gridClass: 'frame-square-4',
-  },
-  {
-    id: 21,
-    scene: '21',
-    title: 'Ambernath Station Heritage Artwork',
-    category: 'celebrations',
-    categoryLabel: 'The Moments',
-    image: '/assets/ambernath-station.webp',
-    caption: 'Original architectural artwork celebrating the historic Victorian heritage of Ambernath Railway Station.',
-    aspect: 'landscape',
-    gridClass: 'frame-feature-8',
-  },
-];
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -279,10 +45,11 @@ export default function Gallery() {
     setLightboxIndex((prev) => (prev + 1) % filteredPhotos.length);
   }, [lightboxIndex, filteredPhotos.length]);
 
-  // Keyboard navigation & body scroll lock
+  // Keyboard navigation & body scroll lock (Lenis-aware)
   useEffect(() => {
     if (lightboxIndex !== null) {
       document.body.style.overflow = 'hidden';
+      window.__maitriLenis?.stop();
 
       const handleKeyDown = (e) => {
         if (e.key === 'Escape') closeLightbox();
@@ -293,6 +60,7 @@ export default function Gallery() {
       window.addEventListener('keydown', handleKeyDown);
       return () => {
         document.body.style.overflow = '';
+        window.__maitriLenis?.start();
         window.removeEventListener('keydown', handleKeyDown);
       };
     }
@@ -315,7 +83,8 @@ export default function Gallery() {
   const currentPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
 
   return (
-    <div className="gallery-editorial-page">
+    <EditorialPageTransition>
+      <div className="gallery-editorial-page">
       {/* =========================================================================
           01. GALLERY EDITORIAL INTRODUCTION
           ========================================================================= */}
@@ -543,5 +312,6 @@ export default function Gallery() {
         </div>
       )}
     </div>
+    </EditorialPageTransition>
   );
 }
